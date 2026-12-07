@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+    <title>Raven Team — новини</title>
+    <link>https://eyeless-ua.github.io/news/</link>
+    <description>Raven Team — незалежна команда українських локалізацій ігор. Обирайте гру й грайте рідною мовою.</description>
+    <language>uk</language>
+    <item>
+      <title>The Guild 3 — деталі локалізації</title>
+      <link>https://eyeless-ua.github.io/news/guild-3-localization/</link>
+      <guid isPermaLink="true">https://eyeless-ua.github.io/news/guild-3-localization/</guid>
+      <category>ПРОЄКТ У ФОКУСІ</category>
+      <description>Відкрийте сторінку проєкту, щоб переглянути його поточний статус та інформацію про український переклад.</description>
+    </item>
+    <item>
+      <title>Новини перекладу Age of Wonders 4</title>
+      <link>https://eyeless-ua.github.io/news/age-of-wonders-4-project/</link>
+      <guid isPermaLink="true">https://eyeless-ua.github.io/news/age-of-wonders-4-project/</guid>
+      <category>СТАН ПРОЄКТУ</category>
+      <description>Стежте за перебігом проєкту та перевіряйте оновлення статусу на сторінці гри в каталозі Raven Team.</description>
+    </item>
+    <item>
+      <title>Prototype 2 — сторінка проєкту</title>
+      <link>https://eyeless-ua.github.io/news/prototype-2-project/</link>
+      <guid isPermaLink="true">https://eyeless-ua.github.io/news/prototype-2-project/</guid>
+      <category>З КАТАЛОГУ</category>
+      <description>Зберігайте сторінку локалізації в закладки й повертайтеся, щоб перевіряти актуальну інформацію про проєкт.</description>
+    </item>
+</channel></rss>

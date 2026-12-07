@@ -27,6 +27,13 @@ const pad = (n) => String(n).padStart(2, "0");
 const isNum = (v) => v !== null && v !== undefined && v !== "" && Number.isFinite(Number(v));
 const abs = (p) => `${site.url}/${p}`.replace(/([^:])\/{2,}/g, "$1/");
 
+const MONTHS_OK = /^\d{4}-\d{2}-\d{2}$/;
+const fmtDate = (iso) => new Date(`${iso}T00:00:00Z`).toLocaleDateString("uk-UA", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+const newsSorted = [...news].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+const changelogAll = games
+  .flatMap((g) => (g.changelog || []).map((e) => ({ ...e, game: g })))
+  .sort((a, b) => b.date.localeCompare(a.date));
+
 const STATUS = {
   ready: { label: "Готово", cls: "s-ready", order: 0 },
   progress: { label: "У розробці", cls: "s-progress", order: 1 },
@@ -41,7 +48,12 @@ for (const g of games) {
   if (!STATUS[g.status]) problems.push(`Гра ${g.slug}: невідомий статус «${g.status}»`);
   if (!fs.existsSync(path.join(ROOT, "assets", g.cover))) problems.push(`Гра ${g.slug}: немає файлу assets/${g.cover}`);
 }
+for (const g of games) for (const e of g.changelog || []) {
+  if (!MONTHS_OK.test(e.date || "")) problems.push(`Гра ${g.slug}: у changelog некоректна дата «${e.date}» (потрібно РРРР-ММ-ДД)`);
+  if (!e.title) problems.push(`Гра ${g.slug}: запис changelog без title`);
+}
 for (const n of news) {
+  if (n.date && !MONTHS_OK.test(n.date)) problems.push(`Новина ${n.slug}: некоректна дата «${n.date}» (потрібно РРРР-ММ-ДД)`);
   if (!gameBySlug.has(n.game)) problems.push(`Новина ${n.slug}: немає гри «${n.game}»`);
   if (n.cover && !fs.existsSync(path.join(ROOT, "assets", n.cover))) problems.push(`Новина ${n.slug}: немає файлу assets/${n.cover}`);
 }
@@ -107,7 +119,7 @@ function newsCard(n, base) {
         <a class="card news-card" href="${base}news/${n.slug}/">
           <img src="${esc(src)}" alt="" loading="lazy" decoding="async">
           <div class="card-body">
-            <p class="eyebrow">${esc(n.category)}</p>
+            <p class="eyebrow">${esc(n.category)}${n.date ? ` · ${fmtDate(n.date)}` : ""}</p>
             <h3>${esc(n.title)}</h3>
             <p class="muted">${esc(n.excerpt)}</p>
             <span class="card-go">Читати <span aria-hidden="true">→</span></span>
@@ -161,7 +173,7 @@ function footer(base) {
           <a class="brand" href="${home || "./"}" aria-label="${esc(site.name)} — на головну"><img src="${base}assets/raven-team-logo.webp" alt="" width="1884" height="768"></a>
           <p class="footer-motto">Знайомі світи.<br>Нова рідна мова.</p>
         </div>
-        <div class="footer-col"><h2>Навігація</h2><a href="${home}#catalog">Каталог</a><a href="${home}#news">Новини</a><a href="${home}#about">Про нас</a><a href="${home}team/">Команда</a><a href="${home}#process">Як ми працюємо</a><a href="${home}#faq">FAQ</a></div>
+        <div class="footer-col"><h2>Навігація</h2><a href="${home}#catalog">Каталог</a><a href="${home}news/">Новини</a><a href="${home}changelog/">Журнал змін</a><a href="${home}#about">Про нас</a><a href="${home}team/">Команда</a><a href="${home}#process">Як ми працюємо</a><a href="${home}#faq">FAQ</a></div>
         <div class="footer-col"><h2>Будьмо на зв’язку</h2>${contacts.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} ${icon.ext}</a>`).join("")}<a href="${home}#support">Підтримати ${icon.arrow}</a></div>
       </div>
       <div class="container footer-bottom"><span>© ${new Date().getFullYear()} Raven Team. Зроблено з любов’ю до української мови.</span><a href="#top">Нагору ↑</a></div>
@@ -180,6 +192,7 @@ function page({ base, title, description, canonical, ogImage, ogType = "website"
   <meta name="description" content="${esc(description)}">
   <link rel="canonical" href="${esc(canonical)}">
   <link rel="icon" href="${base}favicon.svg" type="image/svg+xml">
+  <link rel="alternate" type="application/rss+xml" title="${esc(site.name)} — новини" href="${base}feed.xml">
   <meta property="og:site_name" content="${esc(site.name)}">
   <meta property="og:type" content="${ogType}">
   <meta property="og:locale" content="uk_UA">
@@ -267,8 +280,9 @@ function homePage() {
       <section class="section container" id="news">
         <header class="section-head">
           <div><p class="eyebrow">Будьте в курсі</p><h2>Новини <span class="grad">команди</span></h2></div>
+          <div class="head-links"><a class="text-link" href="news/">Усі новини ${icon.arrow}</a><a class="text-link" href="changelog/">Журнал змін ${icon.arrow}</a></div>
         </header>
-        <div class="grid grid-news">${news.map((n) => newsCard(n, base)).join("")}
+        <div class="grid grid-news">${newsSorted.slice(0, 3).map((n) => newsCard(n, base)).join("")}
         </div>
       </section>
 
@@ -355,6 +369,10 @@ function primaryAction(g) {
   return { href: "#status", text: "Стежити за проєктом", ext: false };
 }
 
+function logEntry(e) {
+  return `<li class="log-entry"><time datetime="${esc(e.date)}">${fmtDate(e.date)}</time><div><h3>${esc(e.title)}${e.version ? ` <span class="log-version">${esc(e.version)}</span>` : ""}</h3>${e.text ? `<p class="muted">${esc(e.text)}</p>` : ""}</div></li>`;
+}
+
 function gamePage(g) {
   const base = "../../";
   const st = STATUS[g.status];
@@ -371,6 +389,7 @@ function gamePage(g) {
     ["Платформи", g.platforms.join(" · ")]
   ].filter(([, v]) => v);
   const steps = (g.install.steps || []).filter(Boolean);
+  const log = [...(g.changelog || [])].sort((a, b) => b.date.localeCompare(a.date));
   const credits = (g.credits || []).map((c) => ({ m: memberById.get(c.member), role: c.role })).map(({ m, role }) => ({ m, role: role || m.role }));
   const related = games.filter((x) => x.slug !== g.slug).slice(0, 3);
   const description = g.description || `Українська локалізація гри ${g.title} від ${site.name}. Статус: ${st.label.toLocaleLowerCase("uk")}.`;
@@ -406,6 +425,11 @@ function gamePage(g) {
               </div>` : `<p class="muted">Робота над перекладом ще не розпочалась. Стежте за оновленнями команди.</p>`}
               ${g.note ? `<div class="note">${statusBadge(g)}<p>${esc(g.note)}</p></div>` : ""}
             </section>
+            ${log.length ? `<section class="panel" id="changelog">
+              <p class="eyebrow">Оновлення</p>
+              <h2>Журнал <span class="grad">змін</span></h2>
+              <ol class="log">${log.map(logEntry).join("")}</ol>
+            </section>` : ""}
             <section class="panel" id="install">
               <p class="eyebrow">Інструкція</p>
               <h2>${esc(g.install.title)}</h2>
@@ -445,13 +469,13 @@ function gamePage(g) {
 function newsPage(n) {
   const base = "../../";
   const g = gameBySlug.get(n.game);
-  const others = news.filter((x) => x.slug !== n.slug);
+  const others = newsSorted.filter((x) => x.slug !== n.slug).slice(0, 2);
   const body = `
       <div class="container article-wrap">
-        <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="../../">Головна</a><span>/</span><a href="../../#news">Новини</a><span>/</span><span aria-current="page">${esc(n.title)}</span></nav>
+        <nav class="crumbs" aria-label="Навігаційний ланцюжок"><a href="../../">Головна</a><span>/</span><a href="../">Новини</a><span>/</span><span aria-current="page">${esc(n.title)}</span></nav>
         <article class="article">
           <header>
-            <p class="eyebrow">${esc(n.category)}${n.date ? ` · ${esc(n.date)}` : ""}</p>
+            <p class="eyebrow">${esc(n.category)}${n.date ? ` · <time datetime="${esc(n.date)}">${fmtDate(n.date)}</time>` : ""}</p>
             <h1>${esc(n.title)}</h1>
             <p class="lead">${esc(n.excerpt)}</p>
           </header>
@@ -476,6 +500,57 @@ function newsPage(n) {
     bodyClass: "page-news",
     body
   });
+}
+
+/* ---------- усі новини ---------- */
+function newsIndexPage() {
+  const base = "../";
+  const body = `
+      <section class="container team-head">
+        <p class="eyebrow">Будьте в курсі</p>
+        <h1>Новини <span class="grad">команди</span></h1>
+        <p class="lead">Що нового в перекладах Raven Team. Підписуйтесь через <a class="text-link" href="../feed.xml">RSS</a> або дивіться <a class="text-link" href="../changelog/">журнал змін</a> по всіх іграх.</p>
+      </section>
+      <section class="container team-section">
+        ${newsSorted.length ? `<div class="grid grid-news">${newsSorted.map((n) => newsCard(n, base)).join("")}</div>` : '<p class="empty">Новин поки немає.</p>'}
+      </section>`;
+  return page({ base, title: "Новини", description: "Новини та оновлення команди Raven Team: стан перекладів, релізи й плани.", canonical: `${site.url}/news/`, ogImage: abs("assets/og.png"), active: "news", bodyClass: "page-news-list", body });
+}
+
+/* ---------- журнал змін ---------- */
+function changelogPage() {
+  const base = "../";
+  const body = `
+      <section class="container team-head">
+        <p class="eyebrow">Усі оновлення</p>
+        <h1>Журнал <span class="grad">змін</span></h1>
+        <p class="lead">Хронологія релізів і виправлень у всіх локалізаціях Raven Team.</p>
+      </section>
+      <section class="container team-section">
+        ${changelogAll.length ? `<ol class="log log-global">${changelogAll.map((e) => `<li class="log-entry"><time datetime="${esc(e.date)}">${fmtDate(e.date)}</time><div><p class="log-game"><a href="../games/${e.game.slug}/">${esc(e.game.title)}</a></p><h3>${esc(e.title)}${e.version ? ` <span class="log-version">${esc(e.version)}</span>` : ""}</h3>${e.text ? `<p class="muted">${esc(e.text)}</p>` : ""}</div></li>`).join("")}</ol>` : '<p class="empty">Записів поки немає.</p>'}
+      </section>`;
+  return page({ base, title: "Журнал змін", description: "Журнал змін українських локалізацій Raven Team: релізи, оновлення та виправлення.", canonical: `${site.url}/changelog/`, ogImage: abs("assets/og.png"), active: "news", bodyClass: "page-changelog", body });
+}
+
+/* ---------- RSS ---------- */
+function rssFeed() {
+  const items = newsSorted.map((n) => `    <item>
+      <title>${esc(n.title)}</title>
+      <link>${site.url}/news/${n.slug}/</link>
+      <guid isPermaLink="true">${site.url}/news/${n.slug}/</guid>${n.date ? `
+      <pubDate>${new Date(`${n.date}T12:00:00Z`).toUTCString()}</pubDate>` : ""}
+      <category>${esc(n.category)}</category>
+      <description>${esc(n.excerpt)}</description>
+    </item>`).join("\n");
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+    <title>${esc(site.name)} — новини</title>
+    <link>${site.url}/news/</link>
+    <description>${esc(site.description)}</description>
+    <language>uk</language>
+${items}
+</channel></rss>
+`;
 }
 
 /* ---------- команда ---------- */
@@ -555,11 +630,14 @@ write("index.html", homePage());
 for (const g of games) write(`games/${g.slug}/index.html`, gamePage(g));
 for (const n of news) write(`news/${n.slug}/index.html`, newsPage(n));
 write("team/index.html", teamPage());
+write("news/index.html", newsIndexPage());
+write("changelog/index.html", changelogPage());
+write("feed.xml", rssFeed());
 write("404.html", notFoundPage());
 write("game.html", legacy("games"));
 write("news.html", legacy("news"));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-const urls = ["", "team/", ...games.map((g) => `games/${g.slug}/`), ...news.map((n) => `news/${n.slug}/`)];
+const urls = ["", "team/", "news/", "changelog/", ...games.map((g) => `games/${g.slug}/`), ...news.map((n) => `news/${n.slug}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#668eff"/><stop offset="1" stop-color="#a879ff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0a0b10"/><path d="M10 50 36 20l6-9 12 4-8 8 6 3-9 3-7 13-4 8-6-5 4-9z" fill="url(#g)"/></svg>\n`);
 
