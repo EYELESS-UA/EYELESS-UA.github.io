@@ -1,156 +1,278 @@
 <!doctype html>
 <html lang="uk">
-  <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#090a0c">
-    <meta name="description" content="Raven Team — українські переклади ігор. Обирайте улюблену гру та грайте рідною мовою.">
-    <title>Raven Team — переклади ігор українською</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <script src="data.js" defer></script>
-    <script src="app.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0b10">
+  <title>Raven Team — Переклади ігор українською</title>
+  <meta name="description" content="Raven Team — незалежна команда українських локалізацій ігор. Обирайте гру й грайте рідною мовою.">
+  <link rel="canonical" href="https://eyeless-ua.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="Raven Team">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="uk_UA">
+  <meta property="og:title" content="Raven Team — Переклади ігор українською">
+  <meta property="og:description" content="Raven Team — незалежна команда українських локалізацій ігор. Обирайте гру й грайте рідною мовою.">
+  <meta property="og:url" content="https://eyeless-ua.github.io/">
+  <meta property="og:image" content="https://eyeless-ua.github.io/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script src="assets/js/main.js" defer></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Raven Team","url":"https://eyeless-ua.github.io/","inLanguage":"uk"}</script>
+</head>
+<body class="" id="top">
+    <a class="skip-link" href="#main">До основного вмісту</a>
+    <header class="site-header" id="site-header">
       <div class="container nav-wrap">
-        <a class="brand" href="#home" aria-label="Raven Team — на головну">
-          <img class="brand-logo" src="assets/raven-team-logo.webp" alt="Raven Team Translation">
-        </a>
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню">
-          <span></span><span></span>
-        </button>
+        <a class="brand" href="./" aria-label="Raven Team — на головну"><img src="assets/raven-team-logo.webp" alt="" width="1884" height="768"><span class="sr-only">Raven Team</span></a>
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Відкрити меню"><span></span><span></span></button>
         <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
-          <a class="nav-link active" href="#catalog">Каталог</a>
+          <a class="nav-link" href="#catalog">Каталог</a>
           <a class="nav-link" href="#news">Новини</a>
           <a class="nav-link" href="#about">Про команду</a>
           <a class="nav-link" href="#process">Як ми працюємо</a>
           <a class="nav-link" href="#faq">FAQ</a>
+          <a class="btn btn-primary nav-cta" href="#support">Підтримати <span aria-hidden="true">↗</span></a>
         </nav>
-        <a class="button button-yellow nav-cta" href="#support">Підтримати <span aria-hidden="true">↗</span></a>
       </div>
     </header>
-
-    <aside class="site-notice container" id="site-notice" role="status" aria-live="polite">
+    
+    <div class="container"><aside class="notice" id="site-notice" role="status" hidden data-key="56">
       <span class="notice-icon" aria-hidden="true">!</span>
-      <div class="notice-copy"><strong>Увага</strong><p>Наразі сайт ще не готовий для повноцінного використання.</p></div>
-      <button class="notice-dismiss" type="button" aria-label="Закрити повідомлення">×</button>
-    </aside>
-
-    <main>
+      <p><strong>Увага.</strong> Наразі сайт ще не готовий для повноцінного використання.</p>
+      <button class="notice-close" type="button" aria-label="Закрити повідомлення">×</button>
+    </aside></div>
+    <main id="main">
       <section class="hero container" id="home">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="status-dot"></span> НЕЗАЛЕЖНА КОМАНДА ЛОКАЛІЗАЦІЇ</div>
-          <h1>Історії, що<br>звучать <span>рідною.</span></h1>
-          <p class="hero-text">Перекладаємо ігри українською, щоб кожен міг відчути їх по-справжньому. Дбайливо, з любов’ю до деталей і нашої мови.</p>
+          <p class="eyebrow"><span class="dot"></span>Незалежна команда локалізації</p>
+          <h1>Історії, що звучать <span class="grad">рідною.</span></h1>
+          <p class="lead">Перекладаємо ігри українською, щоб кожен міг відчути їх по-справжньому. Дбайливо, з любов’ю до деталей і нашої мови.</p>
           <div class="hero-actions">
-            <a class="button button-yellow" href="#catalog">Знайти свою гру <span aria-hidden="true">↘</span></a>
-            <a class="button button-outline" href="#about">Познайомитись</a>
+            <a class="btn btn-primary btn-lg" href="#catalog">Знайти свою гру <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost btn-lg" href="#about">Познайомитись</a>
           </div>
-          <div class="hero-stats">
-            <div><strong id="project-count">00</strong><span>проєктів у каталозі</span></div>
-            <div><strong id="ready-count">00</strong><span>готові переклади</span></div>
-            <div><strong>100%</strong><span>любові до справи</span></div>
-          </div>
+          <dl class="stats">
+            <div><dt>проєктів у каталозі</dt><dd>08</dd></div>
+            <div><dt>готових перекладів</dt><dd>02</dd></div>
+            <div><dt>зараз у роботі</dt><dd>02</dd></div>
+          </dl>
         </div>
-        <div class="hero-art" aria-label="Ігри, над якими працює Raven Team">
-          <div class="hero-glow"></div>
-          <div class="floating-note note-top"><span class="note-icon">✳</span><span><strong>Грайте українською</strong><small>Це має значення</small></span></div>
-          <div class="hero-poster poster-back"><img src="https://cdn2.steamgriddb.com/grid/c0aa71a3076456153ca8bee27001c97d.png" alt="" fetchpriority="high"></div>
-          <div class="hero-poster poster-front"><img src="https://cdn2.steamgriddb.com/grid/b868c76834e4efa19a759d06b30a1d43.png" alt="Обкладинка гри Metal Gear Solid Delta" fetchpriority="high"></div>
-          <div class="floating-note note-bottom"><span class="ukraine-mark">UA</span><span><strong>Наша мова — наша сила</strong><small>Локалізовано з Raven Team</small></span></div>
-          <span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span>
-        </div>
-        <a class="scroll-cue" href="#catalog"><span></span> ГОРТАЙТЕ, ТУТ Є ЩО ПОГРАТИ</a>
-      </section>
-
-      <section class="news-section container" id="news" aria-label="Новини Raven Team">
-        <div class="news-heading">
-          <div><div class="eyebrow">БУДЬТЕ В КУРСІ</div><h2>Новини <span>команди</span></h2></div>
-          <div class="news-controls">
-            <button class="news-arrow" id="news-previous" type="button" aria-label="Попередня новина">←</button>
-            <button class="news-arrow" id="news-next" type="button" aria-label="Наступна новина">→</button>
-          </div>
-        </div>
-        <div class="news-carousel" id="news-carousel" aria-roledescription="карусель" aria-label="Новини Raven Team">
-          <div class="news-track" id="news-track" aria-live="polite"></div>
-        </div>
-        <div class="news-footer"><div class="news-dots" id="news-dots" aria-label="Виберіть новину"></div><span class="news-counter" id="news-counter"></span></div>
-      </section>
-
-      <section class="catalog-section section container" id="catalog">
-        <div class="section-heading">
-          <div><div class="eyebrow">ОБИРАЙТЕ СВІЙ НАСТУПНИЙ СВІТ</div><h2>Наші <span>локалізації</span></h2></div>
-          <a class="text-link" href="#catalog-grid">Усі проєкти <span aria-hidden="true">↘</span></a>
-        </div>
-        <div class="catalog-toolbar">
-          <div class="filters" role="group" aria-label="Фільтр за статусом">
-            <button class="filter-chip selected" type="button" data-filter="Усі">Усі <span id="all-count">00</span></button>
-            <button class="filter-chip" type="button" data-filter="Готово">Готові</button>
-            <button class="filter-chip" type="button" data-filter="У роботі">У роботі</button>
-            <button class="filter-chip" type="button" data-filter="У планах">У планах</button>
-          </div>
-          <label class="search-box"><span aria-hidden="true">⌕</span><input id="game-search" type="search" placeholder="Знайти гру..." aria-label="Знайти гру"></label>
-        </div>
-        <div class="catalog-grid" id="catalog-grid" aria-live="polite"></div>
-        <p class="empty-state" id="empty-state" hidden>За цим запитом нічого не знайшлося. Спробуйте іншу назву.</p>
-        <div class="catalog-foot"><span>ПОКАЗАНО <strong id="visible-count">08</strong> ПРОЄКТІВ</span><span>І ЩЕ БІЛЬШЕ ІСТОРІЙ ПОПЕРЕДУ <b>✳</b></span></div>
-      </section>
-
-      <section class="about-section section" id="about">
-        <div class="container about-layout">
-          <div class="about-intro"><div class="eyebrow">ХТО МИ ТАКІ</div><h2>З любов’ю до ігор.<br><span>З повагою до мови.</span></h2><p>Raven Team — команда ентузіастів, які перетворюють ігри на українські історії. Ми перекладаємо, редагуємо, тестуємо і не зупиняємося на «і так зрозуміло».</p><a class="text-link" href="#process">Як усе відбувається <span>↗</span></a></div>
-          <div class="values-grid">
-            <article class="value-card"><span class="value-number">01 / СЕНС</span><span class="value-icon">✳</span><h3>Не просто слова</h3><p>Зберігаємо характер героїв, гумор і кожен нюанс оригінальної історії.</p></article>
-            <article class="value-card"><span class="value-number">02 / ЯКІСТЬ</span><span class="value-icon">⌘</span><h3>Робимо як для себе</h3><p>Редагування й тестування — обов’язкова частина кожного проєкту.</p></article>
-            <article class="value-card"><span class="value-number">03 / СПІЛЬНОТА</span><span class="value-icon">♡</span><h3>Разом сильніші</h3><p>Геймери допомагають геймерам. Ваш відгук справді змінює переклад.</p></article>
-          </div>
+        <div class="hero-art" aria-hidden="true">
+          <img class="hero-shot hero-shot-1" src="assets/covers/the_guild_3.webp" alt="" fetchpriority="high" decoding="async">
+          <img class="hero-shot hero-shot-2" src="assets/covers/age_of_wonders_4.webp" alt="" loading="lazy" decoding="async">
+          <img class="hero-shot hero-shot-3" src="assets/covers/star_wars_the_force_unleashed_2.webp" alt="" loading="lazy" decoding="async">
+          <div class="hero-chip"><span class="ua-mark">UA</span><span><strong>Грайте українською</strong><small>Це має значення</small></span></div>
         </div>
       </section>
 
-      <section class="process-section section container" id="process">
-        <div class="section-heading"><div><div class="eyebrow">ВІД ІДЕЇ ДО «ГРАТИ»</div><h2>Як ми <span>працюємо</span></h2></div><p class="heading-note">Кожна хороша локалізація<br>починається з людей.</p></div>
-        <div class="process-grid">
-          <article class="process-step"><span class="step-index">01</span><div class="step-icon">⌕</div><h3>Обираємо</h3><p>Знаходимо гру, історія якої заслуговує зазвучати українською.</p><span class="step-line"></span></article>
-          <article class="process-step"><span class="step-index">02</span><div class="step-icon">文</div><h3>Перекладаємо</h3><p>Шукаємо найкращі слова, щоб зберегти голос і настрій оригіналу.</p><span class="step-line"></span></article>
-          <article class="process-step"><span class="step-index">03</span><div class="step-icon">✓</div><h3>Редагуємо й тестуємо</h3><p>Вичитуємо, перевіряємо в грі та поліруємо кожну деталь.</p><span class="step-line"></span></article>
-          <article class="process-step"><span class="step-index">04</span><div class="step-icon">↗</div><h3>Ви граєте!</h3><p>Публікуємо локалізацію і разом відкриваємо знайомі світи наново.</p><span class="step-line"></span></article>
-        </div>
-      </section>
-
-      <section class="support-section section container" id="support">
-        <div class="support-panel"><div class="support-copy"><div class="eyebrow">КОЖЕН ВНЕСОК МАЄ ЗНАЧЕННЯ</div><h2>Допоможіть історіям<br>звучати <span>українською.</span></h2><p>Ваш донат — це ще один переклад, більше вичитаних рядків і нові світи рідною мовою. Навіть поширення допомагає команді.</p><div class="support-actions"><a class="button button-yellow" href="https://send.monobank.ua/jar/2jcizRNGLp" target="_blank" rel="noreferrer">Підтримати команду <span>↗</span></a><a class="button button-outline" href="https://t.me/" target="_blank" rel="noreferrer">Стати волонтером</a></div></div><div class="support-stamp"><span>UA</span><strong>ГРАЙ<br>СВОЄЮ<br>МОВОЮ</strong><small>RAVEN TEAM · УКРАЇНА</small><i>✳</i></div></div>
-        <div class="donors-panel">
-          <div class="donors-heading">
-            <div><div class="eyebrow">ДЯКУЄМО ЗА ПІДТРИМКУ</div><h2>Топ-5 <span>донатерів</span></h2></div>
-            <span class="donors-period">НАШІ МЕЦЕНАТИ</span>
+      <section class="section container" id="catalog">
+        <header class="section-head">
+          <div><p class="eyebrow">Обирайте свій наступний світ</p><h2>Наші <span class="grad">локалізації</span></h2></div>
+        </header>
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Фільтр за статусом">
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Усі <span>8</span></button>
+            <button class="chip" type="button" data-filter="ready" aria-pressed="false">Готово <span>2</span></button>
+            <button class="chip" type="button" data-filter="progress" aria-pressed="false">У розробці <span>2</span></button>
+            <button class="chip" type="button" data-filter="frozen" aria-pressed="false">Зоморожено <span>2</span></button>
+            <button class="chip" type="button" data-filter="planned" aria-pressed="false">У планах <span>2</span></button>
           </div>
-          <ol class="donors-list" id="donors-list" aria-live="polite"></ol>
-          <p class="donors-empty" id="donors-empty" hidden>Список донатерів поки не заповнений. Додайте імена та внески в <code>RAVEN_TOP_DONORS</code> у файлі <code>data.js</code>.</p>
+          <div class="toolbar-right">
+            <label class="search"><span class="sr-only">Знайти гру</span><input id="game-search" type="search" placeholder="Знайти гру…" autocomplete="off"></label>
+            <label class="select"><span class="sr-only">Сортування</span>
+              <select id="game-sort"><option value="default">Типовий порядок</option><option value="progress">За прогресом</option><option value="name">За назвою</option></select>
+            </label>
+          </div>
+        </div>
+        <div class="grid grid-games" id="catalog-grid">
+        <a class="card game-card" href="games/the_guild_3/" data-status="ready" data-progress="100" data-index="0" data-title="the guild 3 симулятор життя рольова відеогра стратегія rtb" data-name="The Guild 3">
+          <div class="card-media"><div class="cover "><img src="assets/covers/the_guild_3.webp" alt="Обкладинка гри The Guild 3" loading="lazy" decoding="async"></div><span class="badge s-ready"><i></i>Готово</span></div>
+          <div class="card-body">
+            <p class="card-genres">Симулятор життя · Рольова відеогра · Стратегія</p>
+            <h3>The Guild 3</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 100%"><span style="width:100%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>100%</b></span><span class="card-go">Як грати <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/the_guild_2_renaissance/" data-status="planned" data-progress="0" data-index="1" data-title="the guild 2: renaissance стратегія rtb" data-name="The Guild 2: Renaissance">
+          <div class="card-media"><div class="cover cover-portrait " style="--cover:url('assets/covers/the_guild_2_renaissance.webp')"><img src="assets/covers/the_guild_2_renaissance.webp" alt="Обкладинка гри The Guild 2: Renaissance" loading="lazy" decoding="async"></div><span class="badge s-planned"><i></i>У планах</span></div>
+          <div class="card-body">
+            <p class="card-genres">Стратегія · RTB</p>
+            <h3>The Guild 2: Renaissance</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 0%"><span style="width:0%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>0%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/age_of_wonders_4/" data-status="progress" data-progress="97" data-index="2" data-title="age of wonders 4 стратегія rtb" data-name="Age of Wonders 4">
+          <div class="card-media"><div class="cover "><img src="assets/covers/age_of_wonders_4.webp" alt="Обкладинка гри Age of Wonders 4" loading="lazy" decoding="async"></div><span class="badge s-progress"><i></i>У розробці</span></div>
+          <div class="card-body">
+            <p class="card-genres">Стратегія · RTB</p>
+            <h3>Age of Wonders 4</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 97%"><span style="width:97%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>97%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/star_wars_the_force_unleashed_2/" data-status="frozen" data-progress="0" data-index="3" data-title="star wars: the force unleashed ii екшн пригоди" data-name="Star Wars: The Force Unleashed II">
+          <div class="card-media"><div class="cover "><img src="assets/covers/star_wars_the_force_unleashed_2.webp" alt="Обкладинка гри Star Wars: The Force Unleashed II" loading="lazy" decoding="async"></div><span class="badge s-frozen"><i></i>Зоморожено</span></div>
+          <div class="card-body">
+            <p class="card-genres">Екшн · Пригоди</p>
+            <h3>Star Wars: The Force Unleashed II</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 0%"><span style="width:0%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>0%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/mark_of_the_ninja_remastered/" data-status="progress" data-progress="15" data-index="4" data-title="mark of the ninja: remastered платформер пригоди" data-name="Mark of the Ninja: Remastered">
+          <div class="card-media"><div class="cover "><img src="assets/covers/mark_of_the_ninja_remastered.webp" alt="Обкладинка гри Mark of the Ninja: Remastered" loading="lazy" decoding="async"></div><span class="badge s-progress"><i></i>У розробці</span></div>
+          <div class="card-body">
+            <p class="card-genres">Платформер · Пригоди</p>
+            <h3>Mark of the Ninja: Remastered</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 15%"><span style="width:15%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>15%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/prototype_2/" data-status="frozen" data-progress="0" data-index="5" data-title="prototype 2 стратегія rtb" data-name="Prototype 2">
+          <div class="card-media"><div class="cover "><img src="assets/covers/prototype_2.webp" alt="Обкладинка гри Prototype 2" loading="lazy" decoding="async"></div><span class="badge s-frozen"><i></i>Зоморожено</span></div>
+          <div class="card-body">
+            <p class="card-genres">Стратегія · RTB</p>
+            <h3>Prototype 2</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 0%"><span style="width:0%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>0%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/prototype/" data-status="planned" data-progress="0" data-index="6" data-title="prototype екшн пригоди" data-name="Prototype">
+          <div class="card-media"><div class="cover cover-portrait " style="--cover:url('assets/covers/prototype.webp')"><img src="assets/covers/prototype.webp" alt="Обкладинка гри Prototype" loading="lazy" decoding="async"></div><span class="badge s-planned"><i></i>У планах</span></div>
+          <div class="card-body">
+            <p class="card-genres">Екшн · Пригоди</p>
+            <h3>Prototype</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 0%"><span style="width:0%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>0%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        <a class="card game-card" href="games/feed_the_ai/" data-status="ready" data-progress="100" data-index="7" data-title="feed the ai стратегія rtb" data-name="Feed the AI">
+          <div class="card-media"><div class="cover "><img src="assets/covers/feed_the_ai.webp" alt="Обкладинка гри Feed the AI" loading="lazy" decoding="async"></div><span class="badge s-ready"><i></i>Готово</span></div>
+          <div class="card-body">
+            <p class="card-genres">Стратегія · RTB</p>
+            <h3>Feed the AI</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 100%"><span style="width:100%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>100%</b></span><span class="card-go">Як грати <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
+        </div>
+        <p class="empty" id="empty-state" hidden>За цим запитом нічого не знайшлося. Спробуйте іншу назву або скиньте фільтр.</p>
+        <p class="grid-foot" aria-live="polite">Показано <strong id="visible-count">8</strong> з 8 проєктів</p>
+      </section>
+
+      <section class="section container" id="news">
+        <header class="section-head">
+          <div><p class="eyebrow">Будьте в курсі</p><h2>Новини <span class="grad">команди</span></h2></div>
+        </header>
+        <div class="grid grid-news">
+        <a class="card news-card" href="news/guild-3-localization/">
+          <img src="assets/news/guild-3-localization.webp" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="eyebrow">ПРОЄКТ У ФОКУСІ</p>
+            <h3>The Guild 3 — деталі локалізації</h3>
+            <p class="muted">Відкрийте сторінку проєкту, щоб переглянути його поточний статус та інформацію про український переклад.</p>
+            <span class="card-go">Читати <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card news-card" href="news/age-of-wonders-4-project/">
+          <img src="assets/news/age-of-wonders-4-project.webp" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="eyebrow">СТАН ПРОЄКТУ</p>
+            <h3>Новини перекладу Age of Wonders 4</h3>
+            <p class="muted">Стежте за перебігом проєкту та перевіряйте оновлення статусу на сторінці гри в каталозі Raven Team.</p>
+            <span class="card-go">Читати <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
+        <a class="card news-card" href="news/prototype-2-project/">
+          <img src="assets/news/prototype-2-project.webp" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="eyebrow">З КАТАЛОГУ</p>
+            <h3>Prototype 2 — сторінка проєкту</h3>
+            <p class="muted">Зберігайте сторінку локалізації в закладки й повертайтеся, щоб перевіряти актуальну інформацію про проєкт.</p>
+            <span class="card-go">Читати <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
         </div>
       </section>
 
-      <section class="faq-section section container" id="faq">
-        <div class="faq-intro"><div class="eyebrow">Є ПИТАННЯ?</div><h2>Ми радо<br><span>відповімо.</span></h2><p>Не знайшли потрібної відповіді?<br>Напишіть нам у соцмережах.</p></div>
+      <section class="band" id="about">
+        <div class="container about">
+          <div>
+            <p class="eyebrow">Хто ми такі</p>
+            <h2>З любов’ю до ігор.<br><span class="grad">З повагою до мови.</span></h2>
+            <p class="lead">Raven Team — команда ентузіастів, які перетворюють ігри на українські історії. Ми перекладаємо, редагуємо, тестуємо і не зупиняємося на «і так зрозуміло».</p>
+          </div>
+          <div class="values">
+            <article class="value"><span class="value-num">01</span><h3>Не просто слова</h3><p>Зберігаємо характер героїв, гумор і кожен нюанс оригінальної історії.</p></article>
+            <article class="value"><span class="value-num">02</span><h3>Робимо як для себе</h3><p>Редагування й тестування — обов’язкова частина кожного проєкту.</p></article>
+            <article class="value"><span class="value-num">03</span><h3>Разом сильніші</h3><p>Геймери допомагають геймерам. Ваш відгук справді змінює переклад.</p></article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container" id="process">
+        <header class="section-head">
+          <div><p class="eyebrow">Від ідеї до «Грати»</p><h2>Як ми <span class="grad">працюємо</span></h2></div>
+          <p class="muted head-note">Кожна хороша локалізація починається з людей.</p>
+        </header>
+        <ol class="steps">
+          <li><span class="step-num">01</span><h3>Обираємо</h3><p>Знаходимо гру, історія якої заслуговує зазвучати українською.</p></li>
+          <li><span class="step-num">02</span><h3>Перекладаємо</h3><p>Шукаємо найкращі слова, щоб зберегти голос і настрій оригіналу.</p></li>
+          <li><span class="step-num">03</span><h3>Редагуємо й тестуємо</h3><p>Вичитуємо, перевіряємо в грі та поліруємо кожну деталь.</p></li>
+          <li><span class="step-num">04</span><h3>Ви граєте!</h3><p>Публікуємо локалізацію і разом відкриваємо знайомі світи наново.</p></li>
+        </ol>
+      </section>
+
+      <section class="section container" id="support">
+        <div class="support">
+          <div class="support-main">
+            <p class="eyebrow">Кожен внесок має значення</p>
+            <h2>Допоможіть історіям звучати <span class="grad">українською.</span></h2>
+            <p class="lead">Ваш донат — це ще один переклад, більше вичитаних рядків і нові світи рідною мовою. Навіть поширення допомагає команді.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary btn-lg" href="https://send.monobank.ua/jar/2jcizRNGLp" target="_blank" rel="noopener">Підтримати команду <span aria-hidden="true">↗</span></a>
+              
+            </div>
+          </div>
+          <div class="donors">
+            <h3>Топ-5 донатерів</h3>
+            <ol>
+              <li class="first"><span class="rank">01</span><span class="donor-name">Олександр М.</span><strong>325 ₴</strong></li>
+              <li><span class="rank">02</span><span class="donor-name">Павло Х.</span><strong>100 ₴</strong></li>
+              <li><span class="rank">03</span><span class="donor-name">😺</span><strong>100 ₴</strong></li>
+              <li><span class="rank">04</span><span class="donor-name">😺</span><strong>80 ₴</strong></li>
+              <li><span class="rank">05</span><span class="donor-name">Костя К.</span><strong>20 ₴</strong></li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section class="section container faq" id="faq">
+        <div class="faq-intro"><p class="eyebrow">Є питання?</p><h2>Ми радо <span class="grad">відповімо.</span></h2><p class="muted">Не знайшли відповіді? Напишіть нам на GitHub.</p></div>
         <div class="faq-list">
-          <details><summary>Як встановити переклад?<span class="faq-plus"></span></summary><p>На сторінці готового проєкту знайдіть інструкцію зі встановлення. Зазвичай достатньо завантажити файли локалізації та скопіювати їх у папку гри. Інструкцію для кожної гри ми публікуємо разом із перекладом.</p></details>
-          <details><summary>Чи потрібно платити за переклади?<span class="faq-plus"></span></summary><p>Ні, наші локалізації доступні гравцям безкоштовно. Якщо маєте змогу — можете добровільно підтримати команду.</p></details>
-          <details><summary>Як запропонувати гру для перекладу?<span class="faq-plus"></span></summary><p>Напишіть нам у соцмережах назву гри та чому саме вона заслуговує на українську локалізацію. Ми враховуємо побажання спільноти.</p></details>
-          <details><summary>Чи можу я долучитися до команди?<span class="faq-plus"></span></summary><p>Так! Нам завжди раді перекладачі, редактори, тестувальники та люди, які хочуть допомагати зі спільнотою. Напишіть нам — і познайомимось.</p></details>
+          <details><summary>Як встановити переклад?</summary><p>На сторінці готового проєкту знайдіть інструкцію зі встановлення. Зазвичай достатньо встановити локалізацію через LBK Launcher або скопіювати файли в папку гри. Інструкцію для кожної гри ми публікуємо разом із перекладом.</p></details>
+          <details><summary>Чи потрібно платити за переклади?</summary><p>Ні, наші локалізації доступні гравцям безкоштовно. Якщо маєте змогу — можете добровільно підтримати команду.</p></details>
+          <details><summary>Як запропонувати гру для перекладу?</summary><p>Напишіть нам назву гри та чому саме вона заслуговує на українську локалізацію. Ми враховуємо побажання спільноти.</p></details>
+          <details><summary>Чи можу я долучитися до команди?</summary><p>Так! Нам завжди раді перекладачі, редактори, тестувальники та люди, які хочуть допомагати зі спільнотою. Напишіть нам — і познайомимось.</p></details>
         </div>
       </section>
     </main>
-
     <footer class="site-footer">
-      <div class="container footer-main">
-        <a class="brand footer-brand" href="#home" aria-label="Raven Team — на головну"><img class="brand-logo" src="assets/raven-team-logo.webp" alt="Raven Team Translation"></a>
-        <p class="footer-motto">Знайомі світи.<br>Нова рідна мова.</p>
-        <div class="footer-col"><span>НАВІГАЦІЯ</span><a href="#catalog">Каталог</a><a href="#about">Про команду</a><a href="#process">Як ми працюємо</a><a href="#faq">FAQ</a></div>
-        <div class="footer-col"><span>БУДЬМО НА ЗВ’ЯЗКУ</span><a href="https://t.me/" target="_blank" rel="noreferrer">Telegram ↗</a><a href="#support">Підтримати ↗</a><a href="#support">Долучитися ↗</a></div>
+      <div class="container footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="./" aria-label="Raven Team — на головну"><img src="assets/raven-team-logo.webp" alt="" width="1884" height="768"></a>
+          <p class="footer-motto">Знайомі світи.<br>Нова рідна мова.</p>
+        </div>
+        <div class="footer-col"><h2>Навігація</h2><a href="#catalog">Каталог</a><a href="#news">Новини</a><a href="#about">Про команду</a><a href="#process">Як ми працюємо</a><a href="#faq">FAQ</a></div>
+        <div class="footer-col"><h2>Будьмо на зв’язку</h2><a href="https://github.com/EYELESS-UA" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a><a href="#support">Підтримати <span aria-hidden="true">→</span></a></div>
       </div>
-      <div class="container footer-bottom"><span>© 2026 RAVEN TEAM. ЗРОБЛЕНО З ЛЮБОВ’Ю ДО УКРАЇНСЬКОЇ МОВИ.</span><a href="#home">НАГОРУ ↑</a></div>
+      <div class="container footer-bottom"><span>© 2026 Raven Team. Зроблено з любов’ю до української мови.</span><a href="#top">Нагору ↑</a></div>
     </footer>
-  </body>
+</body>
 </html>

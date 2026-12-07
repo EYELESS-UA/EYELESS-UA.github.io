@@ -1,0 +1,105 @@
+(() => {
+  "use strict";
+
+  /* ---------- шапка: тінь при прокрутці ---------- */
+  const header = document.querySelector("#site-header");
+  const onScroll = () => header?.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- мобільне меню ---------- */
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector("#main-nav");
+  const setMenu = (open) => {
+    toggle.setAttribute("aria-expanded", String(open));
+    toggle.setAttribute("aria-label", open ? "Закрити меню" : "Відкрити меню");
+    nav.classList.toggle("open", open);
+  };
+  if (toggle && nav) {
+    toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+    nav.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") setMenu(false); });
+  }
+
+  /* ---------- повідомлення зверху (запам’ятовуємо закриття) ---------- */
+  const notice = document.querySelector("#site-notice");
+  if (notice) {
+    const key = `raven-notice-${notice.dataset.key}`;
+    let dismissed = false;
+    try { dismissed = localStorage.getItem(key) === "1"; } catch (_) { /* приватний режим */ }
+    notice.hidden = dismissed;
+    notice.querySelector(".notice-close").addEventListener("click", () => {
+      notice.hidden = true;
+      try { localStorage.setItem(key, "1"); } catch (_) { /* ігноруємо */ }
+    });
+  }
+
+  /* ---------- каталог: фільтр, пошук, сортування, стан в URL ---------- */
+  const grid = document.querySelector("#catalog-grid");
+  if (grid) {
+    const cards = [...grid.querySelectorAll(".game-card")];
+    const chips = [...document.querySelectorAll(".chip")];
+    const search = document.querySelector("#game-search");
+    const sort = document.querySelector("#game-sort");
+    const empty = document.querySelector("#empty-state");
+    const count = document.querySelector("#visible-count");
+    const validFilters = new Set(chips.map((c) => c.dataset.filter));
+    const state = { filter: "all", q: "", sort: "default" };
+
+    const params = new URLSearchParams(location.search);
+    if (validFilters.has(params.get("status"))) state.filter = params.get("status");
+    state.q = (params.get("q") || "").slice(0, 80);
+    if (["progress", "name"].includes(params.get("sort"))) state.sort = params.get("sort");
+
+    const comparers = {
+      default: (a, b) => a.dataset.index - b.dataset.index,
+      progress: (a, b) => b.dataset.progress - a.dataset.progress || a.dataset.index - b.dataset.index,
+      name: (a, b) => a.dataset.name.localeCompare(b.dataset.name, "uk")
+    };
+
+    const render = (updateUrl) => {
+      const q = state.q.trim().toLocaleLowerCase("uk");
+      let visible = 0;
+      cards.forEach((card) => {
+        const show = (state.filter === "all" || card.dataset.status === state.filter) && card.dataset.title.includes(q);
+        card.hidden = !show;
+        if (show) visible += 1;
+      });
+      [...cards].sort(comparers[state.sort]).forEach((card) => grid.appendChild(card));
+      chips.forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.filter === state.filter)));
+      count.textContent = String(visible);
+      empty.hidden = visible !== 0;
+
+      if (updateUrl) {
+        const next = new URLSearchParams();
+        if (state.filter !== "all") next.set("status", state.filter);
+        if (state.q.trim()) next.set("q", state.q.trim());
+        if (state.sort !== "default") next.set("sort", state.sort);
+        const qs = next.toString();
+        history.replaceState(null, "", `${location.pathname}${qs ? `?${qs}` : ""}${location.hash}`);
+      }
+    };
+
+    search.value = state.q;
+    sort.value = state.sort;
+    chips.forEach((chip) => chip.addEventListener("click", () => { state.filter = chip.dataset.filter; render(true); }));
+    search.addEventListener("input", () => { state.q = search.value; render(true); });
+    sort.addEventListener("change", () => { state.sort = sort.value; render(true); });
+    render(false);
+  }
+
+  /* ---------- підсвічування розділу в навігації при прокрутці (головна) ---------- */
+  const sections = ["catalog", "news", "about", "process", "faq"].map((id) => document.getElementById(id)).filter(Boolean);
+  if (sections.length && "IntersectionObserver" in window && document.querySelector("#home")) {
+    const links = new Map([...document.querySelectorAll(".nav-link")].map((a) => [a.getAttribute("href"), a]));
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        links.forEach((a) => { a.classList.remove("active"); a.removeAttribute("aria-current"); });
+        const active = links.get(`#${entry.target.id}`);
+        if (active) { active.classList.add("active"); active.setAttribute("aria-current", "true"); }
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    sections.forEach((s) => observer.observe(s));
+  }
+})();

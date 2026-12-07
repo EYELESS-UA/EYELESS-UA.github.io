@@ -1,0 +1,13 @@
+{
+  "name": "Raven Team",
+  "url": "https://eyeless-ua.github.io",
+  "tagline": "Переклади ігор українською",
+  "description": "Raven Team — незалежна команда українських локалізацій ігор. Обирайте гру й грайте рідною мовою.",
+  "notice": "Наразі сайт ще не готовий для повноцінного використання.",
+  "donateUrl": "https://send.monobank.ua/jar/2jcizRNGLp",
+  "contacts": [
+    { "label": "GitHub", "url": "https://github.com/EYELESS-UA" }
+  ],
+  "telegram": "",
+  "volunteerUrl": ""
+}

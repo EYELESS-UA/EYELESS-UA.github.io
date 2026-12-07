@@ -1,0 +1,361 @@
+[
+  {
+    "slug": "the_guild_3",
+    "title": "The Guild 3",
+    "genres": [
+      "Симулятор життя",
+      "Рольова відеогра",
+      "Стратегія",
+      "RTB"
+    ],
+    "status": "ready",
+    "progress": 100,
+    "cover": "covers/the_guild_3.webp",
+    "coverShape": "wide",
+    "description": "The Guild 3 — це унікальна суміш економічної стратегії, симулятора життя та рольової гри, події якої розгортаються в Європі пізнього Середньовіччя. Ви створюєте власну династію та намагаєтеся привести її до багатства й політичного впливу, розвиваючи ремесла, займаючись торгівлею та беручи участь у заплутаних інтригах. Головною особливістю гри є повна свобода дій: ви можете бути як чесним майстром чи мером, так і підступним розбійником, що контролює тіньовий світ міста.",
+    "year": "2017",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "version": "1.4.18",
+    "translationRelease": "20 листопада 2024 р",
+    "updatedAt": "31 серп. 2026 р",
+    "stages": {
+      "translation": 100,
+      "editing": 90,
+      "fonts": 100,
+      "artwork": null
+    },
+    "workVolume": {
+      "totalLines": 11555,
+      "translatedLines": 11555,
+      "words": 143265
+    },
+    "note": "Локалізація доступна гравцям. Редактуру шрифтів і текстів ми продовжуємо шліфувати — оновлення з’являтимуться тут.",
+    "install": {
+      "title": "Як встановити",
+      "intro": "Локалізація готова. Інструкція зі встановлення надається разом із файлами перекладу.",
+      "steps": [],
+      "note": "Перевірте офіційні канали команди, щоб знайти посилання на завантаження та актуальні інструкції."
+    },
+    "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/the_guild_3/eyeless"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/311260/The_Guild_3/"
+      },
+      {
+        "label": "GITHUB",
+        "url": "https://github.com/EYELESS-UA/The-Guild-3-Ukrainian-Localization"
+      }
+    ]
+  },
+  {
+    "slug": "the_guild_2_renaissance",
+    "title": "The Guild 2: Renaissance",
+    "genres": [
+      "Стратегія",
+      "RTB"
+    ],
+    "status": "planned",
+    "progress": 0,
+    "cover": "covers/the_guild_2_renaissance.webp",
+    "coverShape": "portrait",
+    "description": "",
+    "year": "2010",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": 0,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "install": {
+      "title": "Стежте за оновленнями",
+      "intro": "Українська локалізація цієї гри ще не опублікована.",
+      "steps": [],
+      "note": "Стежте за оновленнями Raven Team, щоб дізнатися про початок робіт над перекладом."
+    },
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/39680/The_Guild_II_Renaissance/"
+      }
+    ]
+  },
+  {
+    "slug": "age_of_wonders_4",
+    "title": "Age of Wonders 4",
+    "genres": [
+      "Стратегія",
+      "RTB"
+    ],
+    "status": "progress",
+    "progress": 97,
+    "cover": "covers/age_of_wonders_4.webp",
+    "coverShape": "wide",
+    "description": "Age of Wonders 4 — це покрокова 4X-стратегія в жанрі фентезі, у якій гравці протистоять могутнім Повелителям (Wizard Kings), що повернулися, аби підкорити собі різноманітні світи. Ви створите власний унікальний народ, комбінуючи фізичні форми, культурні риси та магічні фоліанти, та проведете його через масштабні експансії й тактичні битви. Головною особливістю гри є неймовірна свобода кастомізації фракцій, глибока система процедурної генерації світів та Пантеон, що дозволяє вашим створеним правителям з'являтися в наступних кампаніях.",
+    "year": "2023",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "version": "3.5.0",
+    "stages": {
+      "translation": 97,
+      "editing": 37,
+      "fonts": 100,
+      "artwork": null
+    },
+    "workVolume": {
+      "totalLines": 48650,
+      "words": 444806
+    },
+    "note": "Основний обсяг перекладу виконано, шрифти підготовлено. Наразі триває редактура текстів; після її завершення перевіримо локалізацію в грі та підготуємо її до релізу.",
+    "install": {
+      "title": "Встановлення перекладу",
+      "intro": "Переклад ще не опублікований. Після його виходу скористайтеся такою інструкцією:",
+      "steps": [
+        "Встановіть LBK Launcher і відкрийте в ньому сторінку Age of Wonders 4.",
+        "Знайдіть українську локалізацію від EYELESS та скористайтеся кнопкою встановлення.",
+        "Після завершення встановлення запустіть гру й перевірте, чи застосовано українську локалізацію."
+      ],
+      "note": "Інструкція може змінитися до релізу. Стежте за оновленнями Raven Team."
+    },
+    "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/age_of_wonders_4/eyeless"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/1669000/Age_of_Wonders_4/"
+      },
+      {
+        "label": "GITHUB",
+        "url": "https://github.com/EYELESS-UA/Age-of-Wonders-4-Ukrainian-localization"
+      }
+    ]
+  },
+  {
+    "slug": "star_wars_the_force_unleashed_2",
+    "title": "Star Wars: The Force Unleashed II",
+    "genres": [
+      "Екшн",
+      "Пригоди"
+    ],
+    "status": "frozen",
+    "progress": 0,
+    "cover": "covers/star_wars_the_force_unleashed_2.webp",
+    "coverShape": "wide",
+    "description": "Star Wars: The Force Unleashed II — це динамічний екшн від третьої особи (hack and slash), у якому ви граєте за клона Талена Кенобі/Старкіллера, що тікає від Дарта Вейдера в пошуках власної ідентичності та втраченого кохання, Джуно Екліпс. Сюжет розгортається між ІІІ та IV епізодами кіносаги й зосереджений на внутрішній боротьбі героя між Світлою та Темною сторонами Сили. Головними особливостями гри є використання двох світлових мечів одночасно, суттєво покращена фізика й розширені руйнівні здібності Сили, що дозволяють шматувати й розкидати ворогів із ще більшим розмахом.",
+    "year": "2010",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": null,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "install": {
+      "title": "Стан проєкту",
+      "intro": "Роботи над українською локалізацією наразі призупинені.",
+      "steps": [],
+      "note": "Якщо статус проєкту зміниться, ми повідомимо про це на сторінках Raven Team."
+    },
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/32500/STAR_WARS_The_Force_Unleashed_II/?l=ukrainian"
+      }
+    ]
+  },
+  {
+    "slug": "mark_of_the_ninja_remastered",
+    "title": "Mark of the Ninja: Remastered",
+    "genres": [
+      "Платформер",
+      "Пригоди"
+    ],
+    "status": "progress",
+    "progress": 15,
+    "cover": "covers/mark_of_the_ninja_remastered.webp",
+    "coverShape": "wide",
+    "description": "Mark of the Ninja Remastered — це стильний двовимірний стелс-платформер, у якому ви граєте за ніндзя, чий стародавній клан опинився під загрозою знищення з боку високотехнологічної корпорації. Отримавши магічні татуювання, які дарують надлюдські здібності в обмін на поступову втрату розуму, герой вирушає на небезпечну місію задля порятунку своїх побратимів. Гра пропонує еталонну механіку прихованості з можливістю повного пацифістського проходження.",
+    "year": "2018",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": 15,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "",
+    "install": {
+      "title": "Стежте за оновленнями",
+      "intro": "Українська локалізація ще не опублікована. Інструкція зі встановлення з’явиться після релізу перекладу.",
+      "steps": [],
+      "note": "Стежте за оновленнями проєкту на сторінках Raven Team."
+    },
+    "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/mark_of_the_ninja_remastered/eyeless"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/860950/Mark_of_the_Ninja_Remastered/?l=ukrainian"
+      },
+      {
+        "label": "GITHUB",
+        "url": "https://github.com/EYELESS-UA/Mark-of-the-Ninja-Remastered-Ukrainian-localization"
+      }
+    ]
+  },
+  {
+    "slug": "prototype_2",
+    "title": "Prototype 2",
+    "genres": [
+      "Стратегія",
+      "RTB"
+    ],
+    "status": "frozen",
+    "progress": 0,
+    "cover": "covers/prototype_2.webp",
+    "coverShape": "wide",
+    "description": "",
+    "year": "2012",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": 0,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "install": {
+      "title": "Стан проєкту",
+      "intro": "Роботи над українською локалізацією наразі призупинені.",
+      "steps": [],
+      "note": "Якщо статус проєкту зміниться, ми повідомимо про це на сторінках Raven Team."
+    },
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/115320/Prototype_2/?l=ukrainian"
+      }
+    ]
+  },
+  {
+    "slug": "prototype",
+    "title": "Prototype",
+    "genres": [
+      "Екшн",
+      "Пригоди"
+    ],
+    "status": "planned",
+    "progress": 0,
+    "cover": "covers/prototype.webp",
+    "coverShape": "portrait",
+    "description": "",
+    "year": "2009",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": 0,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "install": {
+      "title": "Стежте за оновленнями",
+      "intro": "Українська локалізація ще не опублікована. Інструкція зі встановлення з’явиться після релізу перекладу.",
+      "steps": [],
+      "note": "Стежте за оновленнями проєкту на сторінках Raven Team."
+    },
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/10150/Prototype/?l=ukrainian"
+      }
+    ]
+  },
+  {
+    "slug": "feed_the_ai",
+    "title": "Feed the AI",
+    "genres": [
+      "Стратегія",
+      "RTB"
+    ],
+    "status": "ready",
+    "progress": 100,
+    "cover": "covers/feed_the_ai.webp",
+    "coverShape": "wide",
+    "description": "FEED THE AI — це напружений симулятор-головоломка, у якому ви граєте за оператора, змушеного постійно постачати різноманітні дані та ресурси ненаситному штучному інтелекту, що невпинно еволюціонує. Балансуючи між жорсткими вимогами машини та власним виживанням, вам доведеться приймати складні моральні рішення, обираючи, чим саме пожертвувати заради подальшого розвитку цієї сутності. Головною особливістю гри є похмура атмосфера, стресовий менеджмент ресурсів в умовах обмеженого часу та варіативність сюжету, який повністю залежить від того, чим саме ви «годуєте» ШІ.",
+    "year": "2026",
+    "platforms": [
+      "PC",
+      "PlayStation",
+      "Xbox",
+      "Nintendo Switch"
+    ],
+    "stages": {
+      "translation": 100,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Українська локалізація готова до гри. Слідкуйте за сторінкою — тут з’являтимуться оновлення та виправлення.",
+    "install": {
+      "title": "Як встановити",
+      "intro": "Локалізація готова. Інструкція зі встановлення надається разом із файлами перекладу.",
+      "steps": [],
+      "note": "Перевірте офіційні канали команди, щоб знайти посилання на завантаження та актуальні інструкції."
+    },
+    "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/mark_of_the_ninja_remastered/eyeless"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/4486870/FEED_THE_AI/"
+      }
+    ]
+  }
+]
