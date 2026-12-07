@@ -17,6 +17,7 @@ const site = read("site.json");
 const games = read("games.json");
 const news = read("news.json");
 const donors = read("donors.json");
+const team = read("team.json");
 
 /* ---------- допоміжне ---------- */
 const esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
@@ -44,6 +45,17 @@ for (const n of news) {
   if (!gameBySlug.has(n.game)) problems.push(`Новина ${n.slug}: немає гри «${n.game}»`);
   if (n.cover && !fs.existsSync(path.join(ROOT, "assets", n.cover))) problems.push(`Новина ${n.slug}: немає файлу assets/${n.cover}`);
 }
+const memberById = new Map(team.members.map((m) => [m.id, m]));
+for (const g of games) for (const c of g.credits || []) {
+  if (!memberById.has(c.member)) problems.push(`Гра ${g.slug}: у credits невідомий учасник «${c.member}» (додайте id у team.json)`);
+}
+for (const m of team.members) {
+  if (!m.id) problems.push(`Учасник ${m.name}: не вказано id у team.json`);
+  if (!m.avatar) continue;
+  const dir = path.join(ROOT, "assets", path.dirname(m.avatar));
+  const exact = fs.existsSync(dir) && fs.readdirSync(dir).includes(path.basename(m.avatar));
+  if (!exact) problems.push(`Учасник ${m.name}: немає файлу assets/${m.avatar} (перевірте регістр імені)`);
+}
 if (problems.length) {
   console.error("Помилки в content/:\n - " + problems.join("\n - "));
   process.exit(1);
@@ -66,6 +78,13 @@ function cover(g, base, { eager = false, cls = "" } = {}) {
   const portrait = g.coverShape === "portrait";
   const img = `<img src="${esc(src)}" alt="Обкладинка гри ${esc(g.title)}" loading="${eager ? "eager" : "lazy"}" decoding="async">`;
   return `<div class="cover${portrait ? " cover-portrait" : ""} ${cls}"${portrait ? ` style="--cover:url('${esc(src)}')"` : ""}>${img}</div>`;
+}
+
+const initials = (name) => name.split(/s+/).map((w) => w[0]).join("").slice(0, 2).toLocaleUpperCase("uk");
+function avatar(m, base, cls = "") {
+  return m.avatar
+    ? `<img class="avatar ${cls}" src="${base}assets/${esc(m.avatar)}" alt="${esc(m.name)}" loading="lazy" decoding="async">`
+    : `<span class="avatar avatar-fallback ${cls}" aria-hidden="true">${esc(initials(m.name))}</span>`;
 }
 
 function gameCard(g, base, index) {
@@ -113,7 +132,8 @@ function header(base, active) {
         <nav class="main-nav" id="main-nav" aria-label="Головна навігація">
           ${link("catalog", `${home}#catalog`, "Каталог")}
           ${link("news", `${home}#news`, "Новини")}
-          ${link("about", `${home}#about`, "Про команду")}
+          ${link("about", `${home}#about`, "Про нас")}
+          ${link("team", `${home}team/`, "Команда")}
           ${link("process", `${home}#process`, "Як ми працюємо")}
           ${link("faq", `${home}#faq`, "FAQ")}
           <a class="btn btn-primary nav-cta" href="${home}#support">Підтримати ${icon.ext}</a>
@@ -141,7 +161,7 @@ function footer(base) {
           <a class="brand" href="${home || "./"}" aria-label="${esc(site.name)} — на головну"><img src="${base}assets/raven-team-logo.webp" alt="" width="1884" height="768"></a>
           <p class="footer-motto">Знайомі світи.<br>Нова рідна мова.</p>
         </div>
-        <div class="footer-col"><h2>Навігація</h2><a href="${home}#catalog">Каталог</a><a href="${home}#news">Новини</a><a href="${home}#about">Про команду</a><a href="${home}#process">Як ми працюємо</a><a href="${home}#faq">FAQ</a></div>
+        <div class="footer-col"><h2>Навігація</h2><a href="${home}#catalog">Каталог</a><a href="${home}#news">Новини</a><a href="${home}#about">Про нас</a><a href="${home}team/">Команда</a><a href="${home}#process">Як ми працюємо</a><a href="${home}#faq">FAQ</a></div>
         <div class="footer-col"><h2>Будьмо на зв’язку</h2>${contacts.map((c) => `<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.label)} ${icon.ext}</a>`).join("")}<a href="${home}#support">Підтримати ${icon.arrow}</a></div>
       </div>
       <div class="container footer-bottom"><span>© ${new Date().getFullYear()} Raven Team. Зроблено з любов’ю до української мови.</span><a href="#top">Нагору ↑</a></div>
@@ -258,6 +278,7 @@ function homePage() {
             <p class="eyebrow">Хто ми такі</p>
             <h2>З любов’ю до ігор.<br><span class="grad">З повагою до мови.</span></h2>
             <p class="lead">Raven Team — команда ентузіастів, які перетворюють ігри на українські історії. Ми перекладаємо, редагуємо, тестуємо і не зупиняємося на «і так зрозуміло».</p>
+            <a class="text-link about-link" href="team/">Познайомитися з командою ${icon.arrow}</a>
           </div>
           <div class="values">
             <article class="value"><span class="value-num">01</span><h3>Не просто слова</h3><p>Зберігаємо характер героїв, гумор і кожен нюанс оригінальної історії.</p></article>
@@ -350,6 +371,7 @@ function gamePage(g) {
     ["Платформи", g.platforms.join(" · ")]
   ].filter(([, v]) => v);
   const steps = (g.install.steps || []).filter(Boolean);
+  const credits = (g.credits || []).map((c) => ({ m: memberById.get(c.member), role: c.role })).map(({ m, role }) => ({ m, role: role || m.role }));
   const related = games.filter((x) => x.slug !== g.slug).slice(0, 3);
   const description = g.description || `Українська локалізація гри ${g.title} від ${site.name}. Статус: ${st.label.toLocaleLowerCase("uk")}.`;
 
@@ -394,6 +416,7 @@ function gamePage(g) {
           </div>
           <aside class="game-side">
             ${volume.length ? `<div class="panel"><p class="eyebrow">Обсяг роботи</p><dl class="volume">${volume.map(([k, v]) => `<div><dd>${fmt(v)}</dd><dt>${esc(k)}</dt></div>`).join("")}</dl></div>` : ""}
+            ${credits.length ? `<div class="panel"><p class="eyebrow">Команда проєкту</p><ul class="credits">${credits.map(({ m, role }) => `<li><a href="../../team/#${esc(m.id)}">${avatar(m, base, "avatar-sm")}<span><strong>${esc(m.name)}</strong>${role ? `<small>${esc(role)}</small>` : ""}</span></a></li>`).join("")}</ul></div>` : ""}
             <div class="panel"><p class="eyebrow">Посилання</p><div class="link-list">${g.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon.ext}</a>`).join("")}</div></div>
             <div class="panel"><p class="eyebrow">Потрібна допомога?</p><p class="muted">Долучайтеся до спільноти Raven Team або підтримайте роботу над локалізаціями.</p><a class="text-link" href="../../#support">Підтримати команду ${icon.arrow}</a></div>
           </aside>
@@ -455,6 +478,45 @@ function newsPage(n) {
   });
 }
 
+/* ---------- команда ---------- */
+function teamPage() {
+  const base = "../";
+  const body = `
+      <section class="container team-head">
+        <p class="eyebrow">Люди за локалізаціями</p>
+        <h1>Наша <span class="grad">команда</span></h1>
+        <p class="lead">${esc(team.intro)}</p>
+      </section>
+      <section class="container team-section">
+        <div class="team-grid">${team.members.map((m) => `
+          <article class="member" id="${esc(m.id)}">
+                        ${avatar(m, base)}
+            <h2>${esc(m.name)}</h2>
+            ${m.role ? `<p class="member-role">${esc(m.role)}</p>` : ""}
+            ${m.bio ? `<p class="muted">${esc(m.bio)}</p>` : ""}
+            ${(m.links || []).length ? `<div class="member-links">${m.links.map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ${icon.ext}</a>`).join("")}</div>` : ""}
+          </article>`).join("")}
+          <article class="member member-join">
+            <span class="avatar avatar-plus" aria-hidden="true">+</span>
+            <h2>${esc(team.joinTitle)}</h2>
+            <p class="muted">${esc(team.joinText)}</p>
+            <ul class="role-tags">${team.roles.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>
+            ${site.volunteerUrl || site.telegram || site.contacts[0] ? `<a class="btn btn-primary" href="${esc(site.volunteerUrl || site.telegram || site.contacts[0].url)}" target="_blank" rel="noopener">Написати нам ${icon.ext}</a>` : ""}
+          </article>
+        </div>
+      </section>`;
+  return page({
+    base,
+    title: "Команда",
+    description: "Команда Raven Team: перекладачі, редактори й тестувальники українських локалізацій ігор.",
+    canonical: `${site.url}/team/`,
+    ogImage: abs("assets/og.png"),
+    active: "team",
+    bodyClass: "page-team",
+    body
+  });
+}
+
 /* ---------- 404 ---------- */
 function notFoundPage() {
   // 404 віддається з довільної глибини шляху, тому використовуємо абсолютні шляхи від кореня сайту.
@@ -492,11 +554,12 @@ const legacy = (kind) => `<!doctype html>
 write("index.html", homePage());
 for (const g of games) write(`games/${g.slug}/index.html`, gamePage(g));
 for (const n of news) write(`news/${n.slug}/index.html`, newsPage(n));
+write("team/index.html", teamPage());
 write("404.html", notFoundPage());
 write("game.html", legacy("games"));
 write("news.html", legacy("news"));
 write("robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${site.url}/sitemap.xml\n`);
-const urls = ["", ...games.map((g) => `games/${g.slug}/`), ...news.map((n) => `news/${n.slug}/`)];
+const urls = ["", "team/", ...games.map((g) => `games/${g.slug}/`), ...news.map((n) => `news/${n.slug}/`)];
 write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${site.url}/${u}</loc></url>`).join("\n")}\n</urlset>\n`);
 write("favicon.svg", `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#668eff"/><stop offset="1" stop-color="#a879ff"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="#0a0b10"/><path d="M10 50 36 20l6-9 12 4-8 8 6 3-9 3-7 13-4 8-6-5 4-9z" fill="url(#g)"/></svg>\n`);
 

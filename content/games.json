@@ -54,6 +54,11 @@
         "label": "GITHUB",
         "url": "https://github.com/EYELESS-UA/The-Guild-3-Ukrainian-Localization"
       }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
     ]
   },
   {
@@ -149,6 +154,11 @@
         "label": "GITHUB",
         "url": "https://github.com/EYELESS-UA/Age-of-Wonders-4-Ukrainian-localization"
       }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
     ]
   },
   {
@@ -234,6 +244,11 @@
       {
         "label": "GITHUB",
         "url": "https://github.com/EYELESS-UA/Mark-of-the-Ninja-Remastered-Ukrainian-localization"
+      }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
       }
     ]
   },
