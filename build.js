@@ -180,6 +180,13 @@ function footer(base) {
     </footer>`;
 }
 
+const breadcrumbs = (items) => ({
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: items.map(([name, url], i) => ({ "@type": "ListItem", position: i + 1, name, item: url }))
+});
+const publisher = () => ({ "@type": "Organization", name: site.name, url: `${site.url}/`, logo: { "@type": "ImageObject", url: abs("assets/raven-team-logo.webp") } });
+
 function page({ base, title, description, canonical, ogImage, ogType = "website", body, active, bodyClass = "", jsonLd }) {
   const fullTitle = title === site.name ? `${site.name} — ${site.tagline}` : `${title} — ${site.name}`;
   return `<!doctype html>
@@ -206,7 +213,7 @@ function page({ base, title, description, canonical, ogImage, ogType = "website"
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap">
   <link rel="stylesheet" href="${base}assets/css/site.css">
   <script src="${base}assets/js/main.js" defer></script>${jsonLd ? `
-  <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>` : ""}
+  <script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, "\u003c")}</script>` : ""}
 </head>
 <body class="${bodyClass}" id="top">${header(base, active)}
     <main id="main">${body}
@@ -353,7 +360,10 @@ function homePage() {
     canonical: `${site.url}/`,
     ogImage: abs("assets/og.png"),
     body,
-    jsonLd: { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/`, inLanguage: "uk" }
+    jsonLd: [
+      { "@context": "https://schema.org", "@type": "WebSite", name: site.name, url: `${site.url}/`, inLanguage: "uk" },
+      { "@context": "https://schema.org", ...publisher(), description: site.description, sameAs: [site.telegram, ...site.contacts.map((c) => c.url)].filter(Boolean) }
+    ]
   });
 }
 
@@ -461,7 +471,23 @@ function gamePage(g) {
     ogImage: abs(`assets/${g.cover}`),
     active: "catalog",
     bodyClass: "page-game",
-    body
+    body,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        name: g.title,
+        description: g.description || description,
+        url: `${site.url}/games/${g.slug}/`,
+        image: abs(`assets/${g.cover}`),
+        genre: g.genres,
+        gamePlatform: g.platforms,
+        ...(g.year ? { datePublished: String(g.year) } : {}),
+        inLanguage: "uk",
+        publisher: publisher()
+      },
+      breadcrumbs([["Головна", `${site.url}/`], ["Каталог", `${site.url}/#catalog`], [g.title, `${site.url}/games/${g.slug}/`]])
+    ]
   });
 }
 
@@ -498,7 +524,22 @@ function newsPage(n) {
     ogType: "article",
     active: "news",
     bodyClass: "page-news",
-    body
+    body,
+    jsonLd: [
+      {
+        "@context": "https://schema.org",
+        "@type": "NewsArticle",
+        headline: n.title,
+        description: n.excerpt,
+        image: [abs(`assets/${n.cover || g.cover}`)],
+        mainEntityOfPage: `${site.url}/news/${n.slug}/`,
+        inLanguage: "uk",
+        ...(n.date ? { datePublished: n.date, dateModified: n.date } : {}),
+        author: publisher(),
+        publisher: publisher()
+      },
+      breadcrumbs([["Головна", `${site.url}/`], ["Новини", `${site.url}/news/`], [n.title, `${site.url}/news/${n.slug}/`]])
+    ]
   });
 }
 

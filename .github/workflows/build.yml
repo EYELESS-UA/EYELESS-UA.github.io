@@ -1,0 +1,42 @@
+name: Build site
+
+# Збирає сайт із content/ і, якщо згенеровані файли застаріли, комітить їх назад у main.
+# Якщо дані в content/ некоректні, збірка падає і нічого не публікується.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "content/**"
+      - "build.js"
+      - "assets/**"
+      - ".github/workflows/build.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build
+        run: node build.js
+      - name: Commit generated files
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add -A
+            git commit -m "Rebuild site [skip ci]"
+            git push
+          else
+            echo "Згенеровані файли актуальні."
+          fi
