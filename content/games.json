@@ -55,6 +55,20 @@
         "url": "https://github.com/EYELESS-UA/The-Guild-3-Ukrainian-Localization"
       }
     ],
+    "screenshots": [
+      {
+        "src": "screens/the_guild_3/1.webp"
+      },
+      {
+        "src": "screens/the_guild_3/2.webp"
+      },
+      {
+        "src": "screens/the_guild_3/3.webp"
+      },
+      {
+        "src": "screens/the_guild_3/4.webp"
+      }
+    ],
     "credits": [
       {
         "member": "eyeless"
@@ -104,6 +118,20 @@
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/39680/The_Guild_II_Renaissance/"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "screens/the_guild_2_renaissance/1.webp"
+      },
+      {
+        "src": "screens/the_guild_2_renaissance/2.webp"
+      },
+      {
+        "src": "screens/the_guild_2_renaissance/3.webp"
+      },
+      {
+        "src": "screens/the_guild_2_renaissance/4.webp"
       }
     ]
   },
@@ -162,6 +190,20 @@
         "url": "https://github.com/EYELESS-UA/Age-of-Wonders-4-Ukrainian-localization"
       }
     ],
+    "screenshots": [
+      {
+        "src": "screens/age_of_wonders_4/1.webp"
+      },
+      {
+        "src": "screens/age_of_wonders_4/2.webp"
+      },
+      {
+        "src": "screens/age_of_wonders_4/3.webp"
+      },
+      {
+        "src": "screens/age_of_wonders_4/4.webp"
+      }
+    ],
     "credits": [
       {
         "member": "eyeless"
@@ -204,6 +246,20 @@
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/32500/STAR_WARS_The_Force_Unleashed_II/?l=ukrainian"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "screens/star_wars_the_force_unleashed_2/1.webp"
+      },
+      {
+        "src": "screens/star_wars_the_force_unleashed_2/2.webp"
+      },
+      {
+        "src": "screens/star_wars_the_force_unleashed_2/3.webp"
+      },
+      {
+        "src": "screens/star_wars_the_force_unleashed_2/4.webp"
       }
     ]
   },
@@ -253,6 +309,20 @@
         "url": "https://github.com/EYELESS-UA/Mark-of-the-Ninja-Remastered-Ukrainian-localization"
       }
     ],
+    "screenshots": [
+      {
+        "src": "screens/mark_of_the_ninja_remastered/1.webp"
+      },
+      {
+        "src": "screens/mark_of_the_ninja_remastered/2.webp"
+      },
+      {
+        "src": "screens/mark_of_the_ninja_remastered/3.webp"
+      },
+      {
+        "src": "screens/mark_of_the_ninja_remastered/4.webp"
+      }
+    ],
     "credits": [
       {
         "member": "eyeless"
@@ -296,6 +366,20 @@
         "label": "Steam",
         "url": "https://store.steampowered.com/app/115320/Prototype_2/?l=ukrainian"
       }
+    ],
+    "screenshots": [
+      {
+        "src": "screens/prototype_2/1.webp"
+      },
+      {
+        "src": "screens/prototype_2/2.webp"
+      },
+      {
+        "src": "screens/prototype_2/3.webp"
+      },
+      {
+        "src": "screens/prototype_2/4.webp"
+      }
     ]
   },
   {
@@ -334,6 +418,20 @@
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/10150/Prototype/?l=ukrainian"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "screens/prototype/1.webp"
+      },
+      {
+        "src": "screens/prototype/2.webp"
+      },
+      {
+        "src": "screens/prototype/3.webp"
+      },
+      {
+        "src": "screens/prototype/4.webp"
       }
     ]
   },
@@ -377,6 +475,20 @@
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/4486870/FEED_THE_AI/"
+      }
+    ],
+    "screenshots": [
+      {
+        "src": "screens/feed_the_ai/1.webp"
+      },
+      {
+        "src": "screens/feed_the_ai/2.webp"
+      },
+      {
+        "src": "screens/feed_the_ai/3.webp"
+      },
+      {
+        "src": "screens/feed_the_ai/4.webp"
       }
     ]
   }

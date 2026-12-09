@@ -102,4 +102,35 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach((s) => observer.observe(s));
   }
+
+  /* ---------- галерея скриншотів: лайтбокс ---------- */
+  const shotLinks = [...document.querySelectorAll("[data-lightbox]")];
+  if (shotLinks.length && typeof HTMLDialogElement === "function") {
+    const dialog = document.createElement("dialog");
+    dialog.className = "lightbox";
+    dialog.setAttribute("aria-label", "Перегляд скриншота");
+    dialog.innerHTML = '<img alt=""><div class="lightbox-bar"><span></span><button type="button" data-act="prev" aria-label="Попередній">←</button><button type="button" data-act="next" aria-label="Наступний">→</button><button type="button" data-act="close" aria-label="Закрити">×</button></div>';
+    document.body.appendChild(dialog);
+    const img = dialog.querySelector("img");
+    const caption = dialog.querySelector("span");
+    let index = 0;
+    const show = (i) => {
+      index = (i + shotLinks.length) % shotLinks.length;
+      const a = shotLinks[index];
+      img.src = a.href;
+      img.alt = a.dataset.caption;
+      caption.textContent = `${a.dataset.caption} · ${index + 1}/${shotLinks.length}`;
+    };
+    shotLinks.forEach((a, i) => a.addEventListener("click", (e) => { e.preventDefault(); show(i); dialog.showModal(); }));
+    dialog.addEventListener("click", (e) => {
+      const act = e.target.closest("button")?.dataset.act;
+      if (act === "close" || e.target === dialog) dialog.close();
+      if (act === "prev") show(index - 1);
+      if (act === "next") show(index + 1);
+    });
+    dialog.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") show(index - 1);
+      if (e.key === "ArrowRight") show(index + 1);
+    });
+  }
 })();

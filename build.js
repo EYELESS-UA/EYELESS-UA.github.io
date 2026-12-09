@@ -46,6 +46,9 @@ const gameBySlug = new Map(games.map((g) => [g.slug, g]));
 const problems = [];
 for (const g of games) {
   if (!STATUS[g.status]) problems.push(`Гра ${g.slug}: невідомий статус «${g.status}»`);
+  for (const shot of g.screenshots || []) {
+    if (!fs.existsSync(path.join(ROOT, "assets", shot.src))) problems.push(`Гра ${g.slug}: немає скриншота assets/${shot.src}`);
+  }
   if (!fs.existsSync(path.join(ROOT, "assets", g.cover))) problems.push(`Гра ${g.slug}: немає файлу assets/${g.cover}`);
 }
 for (const g of games) for (const e of g.changelog || []) {
@@ -399,6 +402,7 @@ function gamePage(g) {
     ["Платформи", g.platforms.join(" · ")]
   ].filter(([, v]) => v);
   const steps = (g.install.steps || []).filter(Boolean);
+  const shots = g.screenshots || [];
   const log = [...(g.changelog || [])].sort((a, b) => b.date.localeCompare(a.date));
   const credits = (g.credits || []).map((c) => ({ m: memberById.get(c.member), role: c.role })).map(({ m, role }) => ({ m, role: role || m.role }));
   const related = games.filter((x) => x.slug !== g.slug).slice(0, 3);
@@ -427,6 +431,11 @@ function gamePage(g) {
 
         <div class="game-layout">
           <div class="game-main">
+            ${shots.length ? `<section class="panel" id="screenshots">
+              <p class="eyebrow">Галерея</p>
+              <h2>Скриншоти <span class="grad">гри</span></h2>
+              <ul class="shots">${shots.map((s, i) => `<li><a href="${base}assets/${esc(s.src)}" data-lightbox="${esc(g.slug)}" data-caption="${esc(s.caption || `${g.title} — скриншот ${i + 1}`)}"><img src="${base}assets/${esc(s.src)}" alt="${esc(s.caption || `Скриншот гри ${g.title}, ${i + 1}`)}" loading="lazy" decoding="async"></a></li>`).join("")}</ul>
+            </section>` : ""}
             <section class="panel" id="status">
               <p class="eyebrow">Стан локалізації</p>
               <h2>Прогрес <span class="grad">роботи</span></h2>
@@ -481,6 +490,7 @@ function gamePage(g) {
         url: `${site.url}/games/${g.slug}/`,
         image: abs(`assets/${g.cover}`),
         genre: g.genres,
+        ...(shots.length ? { screenshot: shots.map((x) => abs(`assets/${x.src}`)) } : {}),
         gamePlatform: g.platforms,
         ...(g.year ? { datePublished: String(g.year) } : {}),
         inLanguage: "uk",
