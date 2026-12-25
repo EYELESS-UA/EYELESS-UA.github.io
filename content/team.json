@@ -4,13 +4,21 @@
     {
       "id": "eyeless",
       "name": "EYELESS",
-      "role": "Перекладач",
+      "role": "Технічний інженер",
       "bio": "",
       "avatar": "team/EYELESS.webp",
       "links": [
         {
           "label": "GitHub",
           "url": "https://github.com/EYELESS-UA"
+        },
+        {
+          "label": "Steam",
+          "url": "https://steamcommunity.com/profiles/76561199053476046"
+        },
+        {
+          "label": "WhatsApp",
+          "url": "https://wa.me/380668188534"
         }
       ]
     }
@@ -22,6 +30,7 @@
     "Редактори",
     "Тестувальники",
     "Художники",
-    "Модератори спільноти"
+    "Модератори спільноти",
+    "Технічний інженер"
   ]
 }

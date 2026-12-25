@@ -83,59 +83,6 @@
     ]
   },
   {
-    "slug": "the_guild_2_renaissance",
-    "title": "The Guild 2: Renaissance",
-    "genres": [
-      "Стратегія",
-      "RTB"
-    ],
-    "status": "planned",
-    "progress": 0,
-    "cover": "covers/the_guild_2_renaissance.webp",
-    "coverShape": "portrait",
-    "description": "",
-    "year": "2010",
-    "platforms": [
-      "PC",
-      "PlayStation",
-      "Xbox",
-      "Nintendo Switch"
-    ],
-    "stages": {
-      "translation": 0,
-      "editing": null,
-      "fonts": null,
-      "artwork": null
-    },
-    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
-    "install": {
-      "title": "Стежте за оновленнями",
-      "intro": "Українська локалізація цієї гри ще не опублікована.",
-      "steps": [],
-      "note": "Стежте за оновленнями Raven Team, щоб дізнатися про початок робіт над перекладом."
-    },
-    "links": [
-      {
-        "label": "Steam",
-        "url": "https://store.steampowered.com/app/39680/The_Guild_II_Renaissance/"
-      }
-    ],
-    "screenshots": [
-      {
-        "src": "screens/the_guild_2_renaissance/1.webp"
-      },
-      {
-        "src": "screens/the_guild_2_renaissance/2.webp"
-      },
-      {
-        "src": "screens/the_guild_2_renaissance/3.webp"
-      },
-      {
-        "src": "screens/the_guild_2_renaissance/4.webp"
-      }
-    ]
-  },
-  {
     "slug": "age_of_wonders_4",
     "title": "Age of Wonders 4",
     "genres": [
@@ -261,6 +208,11 @@
       {
         "src": "screens/star_wars_the_force_unleashed_2/4.webp"
       }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
     ]
   },
   {
@@ -349,7 +301,7 @@
       "Nintendo Switch"
     ],
     "stages": {
-      "translation": 0,
+      "translation": 100,
       "editing": null,
       "fonts": null,
       "artwork": null
@@ -362,6 +314,10 @@
       "note": "Якщо статус проєкту зміниться, ми повідомимо про це на сторінках Raven Team."
     },
     "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/prototype_2/raven-team-eyeless"
+      },
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/115320/Prototype_2/?l=ukrainian"
@@ -380,7 +336,13 @@
       {
         "src": "screens/prototype_2/4.webp"
       }
-    ]
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
+    ],
+    "aiAssisted": true
   },
   {
     "slug": "prototype",
@@ -402,7 +364,7 @@
       "Nintendo Switch"
     ],
     "stages": {
-      "translation": 0,
+      "translation": 100,
       "editing": null,
       "fonts": null,
       "artwork": null
@@ -415,6 +377,10 @@
       "note": "Стежте за оновленнями проєкту на сторінках Raven Team."
     },
     "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/prototype/eyeless-raven-team"
+      },
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/10150/Prototype/?l=ukrainian"
@@ -433,7 +399,13 @@
       {
         "src": "screens/prototype/4.webp"
       }
-    ]
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
+    ],
+    "aiAssisted": true
   },
   {
     "slug": "feed_the_ai",
@@ -470,7 +442,7 @@
     "links": [
       {
         "label": "LBK Launcher",
-        "url": "https://lbklauncher.com/games/mark_of_the_ninja_remastered/eyeless"
+        "url": "https://lbklauncher.com/games/feed_the_ai/raven-team"
       },
       {
         "label": "Steam",
@@ -489,6 +461,11 @@
       },
       {
         "src": "screens/feed_the_ai/4.webp"
+      }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
       }
     ]
   }

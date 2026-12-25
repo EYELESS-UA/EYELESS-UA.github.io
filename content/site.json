@@ -6,7 +6,14 @@
   "notice": "Наразі сайт ще не готовий для повноцінного використання.",
   "donateUrl": "https://send.monobank.ua/jar/2jcizRNGLp",
   "contacts": [
-    { "label": "GitHub", "url": "https://github.com/EYELESS-UA" }
+    {
+      "label": "GitHub",
+      "url": "https://github.com/EYELESS-UA"
+    },
+    {
+      "label": "WhatsApp",
+      "url": "https://wa.me/380668188534"
+    }
   ],
   "telegram": "",
   "volunteerUrl": ""

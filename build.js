@@ -46,6 +46,7 @@ const gameBySlug = new Map(games.map((g) => [g.slug, g]));
 const problems = [];
 for (const g of games) {
   if (!STATUS[g.status]) problems.push(`Гра ${g.slug}: невідомий статус «${g.status}»`);
+  if (g.aiAssisted !== undefined && typeof g.aiAssisted !== "boolean") problems.push(`Гра ${g.slug}: aiAssisted має бути true або false`);
   for (const shot of g.screenshots || []) {
     if (!fs.existsSync(path.join(ROOT, "assets", shot.src))) problems.push(`Гра ${g.slug}: немає скриншота assets/${shot.src}`);
   }
@@ -86,6 +87,8 @@ function write(rel, content) {
 }
 
 /* ---------- компоненти ---------- */
+const AI_NOTE = "Гра перекладена частково або повністю за допомогою ШІ.";
+const aiBadge = (g) => (g.aiAssisted ? `<span class="badge badge-ai" title="${esc(AI_NOTE)}" aria-label="ШІ: ${esc(AI_NOTE)}"><b aria-hidden="true">ШІ</b></span>` : "");
 const statusBadge = (g) => `<span class="badge ${STATUS[g.status].cls}"><i></i>${esc(STATUS[g.status].label)}</span>`;
 
 function cover(g, base, { eager = false, cls = "" } = {}) {
@@ -105,7 +108,7 @@ function avatar(m, base, cls = "") {
 function gameCard(g, base, index) {
   return `
         <a class="card game-card" href="${base}games/${g.slug}/" data-status="${g.status}" data-progress="${clamp(g.progress)}" data-index="${index}" data-title="${esc(`${g.title} ${g.genres.join(" ")}`.toLocaleLowerCase("uk"))}" data-name="${esc(g.title)}">
-          <div class="card-media">${cover(g, base)}${statusBadge(g)}</div>
+          <div class="card-media">${cover(g, base)}${statusBadge(g)}${aiBadge(g)}</div>
           <div class="card-body">
             <p class="card-genres">${esc(g.genres.slice(0, 3).join(" · "))}</p>
             <h3>${esc(g.title)}</h3>
@@ -415,10 +418,11 @@ function gamePage(g) {
         <section class="game-hero">
           <div class="game-cover">${cover(g, base, { eager: true })}</div>
           <div class="game-info">
-            <p class="eyebrow">${statusBadge(g)} Українська локалізація</p>
+            <p class="eyebrow">${statusBadge(g)}${aiBadge(g)} Українська локалізація</p>
             <h1>${esc(g.title)}</h1>
             <ul class="tags">${g.genres.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
             <p class="lead">${esc(description)}</p>
+            ${g.aiAssisted ? `<p class="ai-note"><span class="badge badge-ai"><b aria-hidden="true">ШІ</b></span>${esc(AI_NOTE)}</p>` : ""}
             <div class="meter"><div class="meter-head"><span>Стан перекладу</span><strong>${clamp(g.progress)}%</strong></div><div class="progress progress-lg"><span style="width:${clamp(g.progress)}%"></span></div></div>
             <div class="hero-actions">
               <a class="btn btn-primary btn-lg" href="${esc(act.href)}"${act.ext ? ' target="_blank" rel="noopener"' : ""}>${esc(act.text)} ${act.ext ? icon.ext : icon.arrow}</a>
