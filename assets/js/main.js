@@ -133,4 +133,39 @@
       if (e.key === "ArrowRight") show(index + 1);
     });
   }
+
+  /* ---------- герой: плавна зміна обкладинок ---------- */
+  const slideBox = document.querySelector("[data-slides]");
+  if (slideBox) {
+    const slides = [...slideBox.querySelectorAll(".slide")];
+    const label = document.querySelector("[data-slide-title]");
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let current = 0;
+    let timer = null;
+    let labelTimer = null;
+    const show = (i) => {
+      slides[current].classList.remove("is-active");
+      current = (i + slides.length) % slides.length;
+      slides[current].classList.add("is-active");
+      if (label) {
+        label.classList.add("fade");
+        clearTimeout(labelTimer);
+        labelTimer = setTimeout(() => {
+          label.textContent = slides[current].dataset.title || "";
+          label.classList.remove("fade");
+        }, 400);
+      }
+    };
+    const start = () => {
+      if (reduced || slides.length < 2 || timer) return;
+      timer = setInterval(() => show(current + 1), 4800);
+    };
+    const stop = () => { clearInterval(timer); timer = null; };
+    if (slides.length > 1) {
+      start();
+      slideBox.addEventListener("mouseenter", stop);
+      slideBox.addEventListener("mouseleave", start);
+      document.addEventListener("visibilitychange", () => (document.hidden ? stop() : start()));
+    }
+  }
 })();

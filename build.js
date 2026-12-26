@@ -235,7 +235,7 @@ function homePage() {
   const ordered = games;
   const ready = games.filter((g) => g.status === "ready").length;
   const inProgress = games.filter((g) => g.status === "progress").length;
-  const collage = games.filter((g) => g.coverShape !== "portrait").slice(0, 3);
+  const slides = games;
 
   const filters = [
     ["all", "Усі", games.length],
@@ -264,8 +264,10 @@ function homePage() {
           </dl>
         </div>
         <div class="hero-art" aria-hidden="true">
-          ${collage.map((g, i) => `<img class="hero-shot hero-shot-${i + 1}" src="assets/${esc(g.cover)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`).join("\n          ")}
-          <div class="hero-chip"><span class="ua-mark">UA</span><span><strong>Грайте українською</strong><small>Це має значення</small></span></div>
+          <div class="slides" data-slides>
+            ${slides.map((g, i) => `<img class="slide${i === 0 ? " is-active" : ""}" src="assets/${esc(g.cover)}" data-title="${esc(g.title)}" alt="" ${i === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">`).join("\n            ")}
+          </div>
+          <div class="hero-chip"><span class="ua-mark">UA</span><span><strong>Грайте українською</strong><small data-slide-title>${esc(slides[0]?.title || "")}</small></span></div>
         </div>
       </section>
 
