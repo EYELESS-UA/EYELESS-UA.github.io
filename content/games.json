@@ -21,7 +21,7 @@
       "Nintendo Switch"
     ],
     "version": "1.4.18",
-    "translationRelease": "20 листопада 2024 р",
+    "translationRelease": "25 грудня 2026 р",
     "updatedAt": "31 серп. 2026 р",
     "stages": {
       "translation": 100,
@@ -76,7 +76,11 @@
     ],
     "changelog": [
       {
-        "date": "2024-11-20",
+        "date": "2025-06-25",
+        "title": "Початок роботи над перекладом"
+      },
+      {
+        "date": "2026-12-25",
         "title": "Реліз української локалізації",
         "text": "Опубліковано українську локалізацію The Guild 3."
       }
@@ -154,6 +158,12 @@
     "credits": [
       {
         "member": "eyeless"
+      }
+    ],
+    "changelog": [
+      {
+        "date": "2023-05-24",
+        "title": "Початок роботи над перекладом"
       }
     ]
   },
@@ -279,6 +289,16 @@
       {
         "member": "eyeless"
       }
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-25",
+        "title": "Оновлено шрифти"
+      },
+      {
+        "date": "2026-08-01",
+        "title": "Початок роботи над перекладом"
+      }
     ]
   },
   {
@@ -342,7 +362,14 @@
         "member": "eyeless"
       }
     ],
-    "aiAssisted": true
+    "aiAssisted": true,
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "title": "Переклад готовий",
+        "text": "Статус змінено на «Готово». Гру можна встановити через LBK Launcher."
+      }
+    ]
   },
   {
     "slug": "prototype",
@@ -405,7 +432,14 @@
         "member": "eyeless"
       }
     ],
-    "aiAssisted": true
+    "aiAssisted": true,
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "title": "Переклад готовий",
+        "text": "Статус змінено на «Готово». Гру можна встановити через LBK Launcher."
+      }
+    ]
   },
   {
     "slug": "feed_the_ai",
@@ -466,6 +500,52 @@
     "credits": [
       {
         "member": "eyeless"
+      }
+    ]
+  },
+  {
+    "slug": "salt_and_sanctuary",
+    "title": "Salt and Sanctuary",
+    "genres": [
+      "Екшн",
+      "Інді",
+      "RPG"
+    ],
+    "status": "planned",
+    "progress": 0,
+    "cover": "covers/salt_and_sanctuary.webp",
+    "coverShape": "wide",
+    "description": "Salt and Sanctuary — це стилізована 2D-action RPG у похмурому, небезпечному світі острова. Швидкі й жорсткі бої поєднано з розвиненою RPG-механікою: ви досліджуєте занедбані міста, криваві підземелля й осквернені пам’ятки, покращуєте персонажа та шукаєте шлях до таємниць острова. За стилем і складністю гра належить до souls-like-жанру, тож кожен ворог і кожна локація вимагають уважності.",
+    "year": "2016",
+    "platforms": [
+      "PC"
+    ],
+    "stages": {
+      "translation": 0
+    },
+    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "install": {
+      "title": "Стежте за оновленнями",
+      "intro": "Українська локалізація ще не опублікована. Інструкція зі встановлення з’явиться після релізу перекладу.",
+      "steps": [],
+      "note": "Стежте за оновленнями проєкту на сторінках Raven Team."
+    },
+    "links": [
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/283640/Salt_and_Sanctuary/"
+      }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-26",
+        "title": "Додано до каталогу",
+        "text": "Гра зі статусом «У планах». Переклад на етапі планування."
       }
     ]
   }

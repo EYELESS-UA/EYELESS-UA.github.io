@@ -58,7 +58,7 @@
             <a class="btn btn-ghost btn-lg" href="#about">Познайомитись</a>
           </div>
           <dl class="stats">
-            <div><dt>проєктів у каталозі</dt><dd>07</dd></div>
+            <div><dt>проєктів у каталозі</dt><dd>08</dd></div>
             <div><dt>готових перекладів</dt><dd>04</dd></div>
             <div><dt>зараз у роботі</dt><dd>02</dd></div>
           </dl>
@@ -77,10 +77,11 @@
         </header>
         <div class="toolbar">
           <div class="chips" role="group" aria-label="Фільтр за статусом">
-            <button class="chip" type="button" data-filter="all" aria-pressed="true">Усі <span>7</span></button>
+            <button class="chip" type="button" data-filter="all" aria-pressed="true">Усі <span>8</span></button>
             <button class="chip" type="button" data-filter="ready" aria-pressed="false">Готово <span>4</span></button>
             <button class="chip" type="button" data-filter="progress" aria-pressed="false">У розробці <span>2</span></button>
             <button class="chip" type="button" data-filter="frozen" aria-pressed="false">Зоморожено <span>1</span></button>
+            <button class="chip" type="button" data-filter="planned" aria-pressed="false">У планах <span>1</span></button>
           </div>
           <div class="toolbar-right">
             <label class="search"><span class="sr-only">Знайти гру</span><input id="game-search" type="search" placeholder="Знайти гру…" autocomplete="off"></label>
@@ -153,9 +154,18 @@
             <p class="card-foot"><span>Переклад · <b>100%</b></span><span class="card-go">Як грати <span aria-hidden="true">→</span></span></p>
           </div>
         </a>
+        <a class="card game-card" href="games/salt_and_sanctuary/" data-status="planned" data-progress="0" data-index="7" data-title="salt and sanctuary екшн інді rpg" data-name="Salt and Sanctuary">
+          <div class="card-media"><div class="cover "><img src="assets/covers/salt_and_sanctuary.webp" alt="Обкладинка гри Salt and Sanctuary" loading="lazy" decoding="async"></div><span class="badge s-planned"><i></i>У планах</span></div>
+          <div class="card-body">
+            <p class="card-genres">Екшн · Інді · RPG</p>
+            <h3>Salt and Sanctuary</h3>
+            <div class="progress" role="img" aria-label="Прогрес перекладу 0%"><span style="width:0%"></span></div>
+            <p class="card-foot"><span>Переклад · <b>0%</b></span><span class="card-go">Детальніше <span aria-hidden="true">→</span></span></p>
+          </div>
+        </a>
         </div>
         <p class="empty" id="empty-state" hidden>За цим запитом нічого не знайшлося. Спробуйте іншу назву або скиньте фільтр.</p>
-        <p class="grid-foot" aria-live="polite">Показано <strong id="visible-count">7</strong> з 7 проєктів</p>
+        <p class="grid-foot" aria-live="polite">Показано <strong id="visible-count">8</strong> з 8 проєктів</p>
       </section>
 
       <section class="section container" id="news">
@@ -164,6 +174,15 @@
           <div class="head-links"><a class="text-link" href="news/">Усі новини <span aria-hidden="true">→</span></a><a class="text-link" href="changelog/">Журнал змін <span aria-hidden="true">→</span></a></div>
         </header>
         <div class="grid grid-news">
+        <a class="card news-card" href="news/salt-and-sanctuary-planned/">
+          <img src="assets/covers/salt_and_sanctuary.webp" alt="" loading="lazy" decoding="async">
+          <div class="card-body">
+            <p class="eyebrow">НОВИЙ ПРОЄКТ · 26 грудня 2026 р.</p>
+            <h3>Planується переклад Salt and Sanctuary</h3>
+            <p class="muted">Гра Salt and Sanctuary додана до каталогу Raven Team зі статусом «У планах». Слідкуйте за оновленнями.</p>
+            <span class="card-go">Читати <span aria-hidden="true">→</span></span>
+          </div>
+        </a>
         <a class="card news-card" href="news/guild-3-localization/">
           <img src="assets/news/guild-3-localization.webp" alt="" loading="lazy" decoding="async">
           <div class="card-body">
@@ -179,15 +198,6 @@
             <p class="eyebrow">СТАН ПРОЄКТУ</p>
             <h3>Новини перекладу Age of Wonders 4</h3>
             <p class="muted">Стежте за перебігом проєкту та перевіряйте оновлення статусу на сторінці гри в каталозі Raven Team.</p>
-            <span class="card-go">Читати <span aria-hidden="true">→</span></span>
-          </div>
-        </a>
-        <a class="card news-card" href="news/prototype-2-project/">
-          <img src="assets/news/prototype-2-project.webp" alt="" loading="lazy" decoding="async">
-          <div class="card-body">
-            <p class="eyebrow">З КАТАЛОГУ</p>
-            <h3>Prototype 2 — сторінка проєкту</h3>
-            <p class="muted">Зберігайте сторінку локалізації в закладки й повертайтеся, щоб перевіряти актуальну інформацію про проєкт.</p>
             <span class="card-go">Читати <span aria-hidden="true">→</span></span>
           </div>
         </a>
