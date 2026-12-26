@@ -289,7 +289,7 @@
       "RTB"
     ],
     "status": "frozen",
-    "progress": 0,
+    "progress": 100,
     "cover": "covers/prototype_2.webp",
     "coverShape": "wide",
     "description": "",
@@ -352,7 +352,7 @@
       "Пригоди"
     ],
     "status": "planned",
-    "progress": 0,
+    "progress": 100,
     "cover": "covers/prototype.webp",
     "coverShape": "portrait",
     "description": "",
