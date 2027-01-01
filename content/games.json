@@ -501,7 +501,8 @@
       {
         "member": "eyeless"
       }
-    ]
+    ],
+    "aiAssisted": true
   },
   {
     "slug": "salt_and_sanctuary",
@@ -511,8 +512,8 @@
       "Інді",
       "RPG"
     ],
-    "status": "planned",
-    "progress": 0,
+    "status": "ready",
+    "progress": 100,
     "cover": "covers/salt_and_sanctuary.webp",
     "coverShape": "wide",
     "description": "Salt and Sanctuary — це стилізована 2D-action RPG у похмурому, небезпечному світі острова. Швидкі й жорсткі бої поєднано з розвиненою RPG-механікою: ви досліджуєте занедбані міста, криваві підземелля й осквернені пам’ятки, покращуєте персонажа та шукаєте шлях до таємниць острова. За стилем і складністю гра належить до souls-like-жанру, тож кожен ворог і кожна локація вимагають уважності.",
@@ -521,16 +522,23 @@
       "PC"
     ],
     "stages": {
-      "translation": 0
+      "translation": 100,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
     },
-    "note": "Проєкт на етапі попереднього дослідження. Статус і плани можуть змінитися — стежте за оновленнями.",
+    "note": "Українська локалізація готова до гри. Слідкуйте за сторінкою — тут з’являтимуться оновлення та виправлення.",
     "install": {
-      "title": "Стежте за оновленнями",
-      "intro": "Українська локалізація ще не опублікована. Інструкція зі встановлення з’явиться після релізу перекладу.",
+      "title": "Як встановити",
+      "intro": "Локалізація готова. Встановити її можна через LBK Launcher.",
       "steps": [],
-      "note": "Стежте за оновленнями проєкту на сторінках Raven Team."
+      "note": "Перевірте офіційні канали команди, щоб знайти посилання на завантаження та актуальні інструкції."
     },
     "links": [
+      {
+        "label": "LBK Launcher",
+        "url": "https://lbklauncher.com/games/salt_and_sanctuary/eyeless-raven-team"
+      },
       {
         "label": "Steam",
         "url": "https://store.steampowered.com/app/283640/Salt_and_Sanctuary/"
@@ -546,6 +554,99 @@
         "date": "2026-12-26",
         "title": "Додано до каталогу",
         "text": "Гра зі статусом «У планах». Переклад на етапі планування."
+      },
+      {
+        "date": "2027-01-01",
+        "title": "Переклад готовий",
+        "text": "Статус змінено на «Готово». Гру можна встановити через LBK Launcher."
+      }
+    ],
+    "aiAssisted": true,
+    "screenshots": [
+      {
+        "src": "screens/salt_and_sanctuary/1.webp"
+      },
+      {
+        "src": "screens/salt_and_sanctuary/2.webp"
+      },
+      {
+        "src": "screens/salt_and_sanctuary/3.webp"
+      },
+      {
+        "src": "screens/salt_and_sanctuary/4.webp"
+      }
+    ]
+  },
+  {
+    "slug": "transistor",
+    "title": "Transistor",
+    "genres": [
+      "Екшн",
+      "Інді",
+      "RPG"
+    ],
+    "status": "ready",
+    "progress": 100,
+    "cover": "covers/transistor.webp",
+    "coverShape": "wide",
+    "description": "Transistor — екшн-RPG від Supergiant Games, авторів Bastion. Дія відбувається в стильному місті Клаудбанк, де співачка Ред після нападу загадкових агентів опиняється з величезним мечем Транзистор, що зберігає голос невідомої людини. Бойова система дозволяє призупиняти час і планувати серію ударів, а сюжет і атмосферу тримають на поєднанні музики, стилю та кіберпанк-мотивів.",
+    "year": "2014",
+    "platforms": [
+      "PC"
+    ],
+    "stages": {
+      "translation": 100,
+      "editing": null,
+      "fonts": null,
+      "artwork": null
+    },
+    "note": "Українська локалізація готова до гри. Слідкуйте за сторінкою — тут з’являтимуться оновлення та виправлення.",
+    "install": {
+      "title": "Як встановити",
+      "intro": "Локалізація готова. Архів Українізатора можна завантажити за посиланням на сторінці гри.",
+      "steps": [],
+      "note": "Перевірте офіційні канали команди, щоб знайти актуальні файли та інструкції."
+    },
+    "links": [
+      {
+        "label": "Архів Українізатора",
+        "url": "https://github.com/EYELESS-UA/raven-releases/releases/download/Transistor/Transistor.v1.0.1.zip"
+      },
+      {
+        "label": "Steam",
+        "url": "https://store.steampowered.com/app/237930/Transistor/"
+      }
+    ],
+    "credits": [
+      {
+        "member": "eyeless"
+      }
+    ],
+    "changelog": [
+      {
+        "date": "2026-12-25",
+        "title": "Додано до каталогу",
+        "text": "Гра зі статусом «У планах». Переклад на етапі планування."
+      },
+      {
+        "date": "2027-01-01",
+        "title": "Переклад готовий",
+        "text": "Статус змінено на «Готово». Архів Українізатора доступний для завантаження."
+      }
+    ],
+    "aiAssisted": true,
+    "screenshots": [
+      {
+        "src": "screens/transistor/1.webp"
+      },
+      {
+        "src": "screens/transistor/2.webp"
+      },
+      {
+        "src": "screens/transistor/3.webp"
+      },
+      {
+        "src": "screens/transistor/4.webp"
       }
     ]
   }
